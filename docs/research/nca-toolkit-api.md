@@ -67,8 +67,8 @@ Source "fork" means the endpoint exists only in the fork. Coverage names the nod
 
 | Method | Path | Source | Route file | Node |
 |---|---|---|---|---|
-| POST | `/v1/audio/align` | fork | `routes/v1/audio/align.py` | ⬜ ncat-shy |
-| POST | `/v1/audio/beats` | fork | `routes/v1/audio/beats.py` | ⬜ ncat-shy |
+| POST | `/v1/audio/align` | fork | `routes/v1/audio/align.py` | Audio › Align |
+| POST | `/v1/audio/beats` | fork | `routes/v1/audio/beats.py` | Audio › Find Beats |
 | POST | `/v1/audio/concatenate` | upstream | `routes/v1/audio/concatenate.py` | Audio › Concatenate |
 | POST | `/v1/code/execute/python` | upstream | `routes/v1/code/execute/execute_python.py` | Code › Execute Python |
 | POST | `/v1/ffmpeg/compose` | upstream | `routes/v1/ffmpeg/ffmpeg_compose.py` | FFmpeg › Compose |
@@ -78,12 +78,12 @@ Source "fork" means the endpoint exists only in the fork. Coverage names the nod
 | POST | `/v1/image/transform/video` | upstream | `routes/v1/image/convert/image_to_video.py` | Image › Convert to Video (`/v1/image/convert/video`) |
 | POST | `/v1/image/screenshot/webpage` | upstream | `routes/v1/image/screenshot_webpage.py` | Image › Screenshot Webpage |
 | POST | `/v1/image/thumbnail` | fork | `routes/v1/image/thumbnail.py` | ⬜ ncat-gau |
-| POST | `/v1/media/check` | fork | `routes/v1/media/check.py` | ⬜ ncat-shy |
+| POST | `/v1/media/check` | fork | `routes/v1/media/check.py` | Media › Check Footage |
 | POST | `/v1/media/convert` | upstream | `routes/v1/media/convert/media_convert.py` | Media › Convert |
 | POST | `/v1/media/transform/mp3` | upstream | `routes/v1/media/convert/media_to_mp3.py` | Media › Convert to MP3 (`/v1/media/convert/mp3`) |
 | POST | `/v1/BETA/media/download` | upstream | `routes/v1/media/download.py` | Media › Download |
 | POST | `/v1/media/generate/ass` | upstream | `routes/v1/media/generate_ass.py` | Media › Generate ASS Subtitles |
-| POST | `/v1/media/look` | fork | `routes/v1/media/look.py` | ⬜ ncat-shy |
+| POST | `/v1/media/look` | fork | `routes/v1/media/look.py` | Media › Get CLIP Vectors |
 | POST | `/v1/media/transcribe` | upstream | `routes/v1/media/media_transcribe.py` | Media › Transcribe |
 | POST | `/v1/media/metadata` | upstream | `routes/v1/media/metadata.py` | Media › Get Metadata |
 | POST | `/v1/media/silence` | upstream | `routes/v1/media/silence.py` | Media › Detect Silence |
