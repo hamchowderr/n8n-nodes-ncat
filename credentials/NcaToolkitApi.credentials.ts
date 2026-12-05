@@ -13,7 +13,7 @@ export class NcaToolkitApi implements ICredentialType {
 
 	icon: Icon = { light: 'file:../icons/nca-toolkit.svg', dark: 'file:../icons/nca-toolkit.dark.svg' };
 
-	documentationUrl = 'https://github.com/stephengpope/no-code-architects-toolkit';
+	documentationUrl = 'https://github.com/hamchowderr/n8n-nodes-ncat#credentials';
 
 	properties: INodeProperties[] = [
 		{
@@ -23,7 +23,7 @@ export class NcaToolkitApi implements ICredentialType {
 			typeOptions: { password: true },
 			default: '',
 			required: true,
-			description: 'The API key for your NCA Toolkit instance',
+			description: 'The API_KEY your NCA Toolkit server was started with',
 		},
 		{
 			displayName: 'Base URL',
@@ -31,8 +31,8 @@ export class NcaToolkitApi implements ICredentialType {
 			type: 'string',
 			default: 'https://api.example.com',
 			required: true,
-			placeholder: 'https://your-nca-toolkit.com',
-			description: 'The base URL of your NCA Toolkit API instance',
+			placeholder: 'e.g. https://toolkit.example.com',
+			description: 'The address of your NCA Toolkit server, without a trailing slash',
 		},
 	];
 

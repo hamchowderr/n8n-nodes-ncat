@@ -1,0 +1,1892 @@
+[
+ {
+  "path": "/v1/audio/align",
+  "method": "POST",
+  "file": "routes/v1/audio/align.py",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "reference_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "media_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "max_seconds": {
+     "type": "number",
+     "minimum": 10,
+     "maximum": 7200
+    },
+    "max_shift": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 3600
+    },
+    "webhook_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "reference_url",
+    "media_url"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "path": "/v1/audio/beats",
+  "method": "POST",
+  "file": "routes/v1/audio/beats.py",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "media_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "max_seconds": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 3600
+    },
+    "beats_per_bar": {
+     "type": "integer",
+     "minimum": 3,
+     "maximum": 4
+    },
+    "min_bpm": {
+     "type": "number",
+     "minimum": 30,
+     "maximum": 300
+    },
+    "max_bpm": {
+     "type": "number",
+     "minimum": 30,
+     "maximum": 300
+    },
+    "webhook_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "media_url"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "path": "/v1/audio/concatenate",
+  "method": "POST",
+  "file": "routes/v1/audio/concatenate.py",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "audio_urls": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "format": "uri"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     },
+     "minItems": 1
+    },
+    "webhook_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "audio_urls"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "path": "/v1/code/execute/python",
+  "method": "POST",
+  "file": "routes/v1/code/execute/execute_python.py",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "code": {
+     "type": "string"
+    },
+    "timeout": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 300
+    },
+    "webhook_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "code"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "path": "/v1/ffmpeg/compose",
+  "method": "POST",
+  "file": "routes/v1/ffmpeg/ffmpeg_compose.py",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "inputs": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "format": "uri"
+       },
+       "options": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "option": {
+           "type": "string"
+          },
+          "argument": {
+           "type": [
+            "string",
+            "number",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "option"
+         ]
+        }
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     },
+     "minItems": 1
+    },
+    "filters": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "filter": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "filter"
+      ]
+     }
+    },
+    "outputs": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "options": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "option": {
+           "type": "string"
+          },
+          "argument": {
+           "type": [
+            "string",
+            "number",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "option"
+         ]
+        }
+       }
+      },
+      "required": [
+       "options"
+      ]
+     },
+     "minItems": 1
+    },
+    "global_options": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "option": {
+        "type": "string"
+       },
+       "argument": {
+        "type": [
+         "string",
+         "number",
+         "null"
+        ]
+       }
+      },
+      "required": [
+       "option"
+      ]
+     }
+    },
+    "metadata": {
+     "type": "object",
+     "properties": {
+      "thumbnail": {
+       "type": "boolean"
+      },
+      "filesize": {
+       "type": "boolean"
+      },
+      "duration": {
+       "type": "boolean"
+      },
+      "bitrate": {
+       "type": "boolean"
+      },
+      "encoder": {
+       "type": "boolean"
+      }
+     }
+    },
+    "webhook_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "inputs",
+    "outputs"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "path": "/v1/gcp/upload",
+  "method": "POST",
+  "file": "routes/v1/gcp/upload.py",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "filename": {
+     "type": "string"
+    },
+    "file_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "public": {
+     "type": "boolean"
+    },
+    "download_headers": {
+     "type": "object"
+    },
+    "webhook_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "file_url"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "path": "/v1/image/carousel",
+  "method": "POST",
+  "file": "routes/v1/image/carousel.py",
+  "schema": "SCHEMA"
+ },
+ {
+  "path": "/v1/image/carousel/catalog",
+  "method": "GET",
+  "file": "routes/v1/image/carousel.py",
+  "schema": null
+ },
+ {
+  "path": "/v1/image/transform/video",
+  "method": "POST",
+  "file": "routes/v1/image/convert/image_to_video.py",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "image_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "length": {
+     "type": "number",
+     "minimum": 0.1,
+     "maximum": 400
+    },
+    "frame_rate": {
+     "type": "integer",
+     "minimum": 15,
+     "maximum": 60
+    },
+    "zoom_speed": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "webhook_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "image_url"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "path": "/v1/image/screenshot/webpage",
+  "method": "POST",
+  "file": "routes/v1/image/screenshot_webpage.py",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "html": {
+     "type": "string"
+    },
+    "viewport_width": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "viewport_height": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "full_page": {
+     "type": "boolean",
+     "default": false
+    },
+    "format": {
+     "type": "string",
+     "enum": [
+      "png",
+      "jpeg"
+     ],
+     "default": "png"
+    },
+    "delay": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "device_scale_factor": {
+     "type": "number",
+     "minimum": 0.1
+    },
+    "user_agent": {
+     "type": "string"
+    },
+    "cookies": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "name",
+       "value",
+       "domain"
+      ],
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "value": {
+        "type": "string"
+       },
+       "domain": {
+        "type": "string"
+       },
+       "path": {
+        "type": "string",
+        "default": "/"
+       }
+      },
+      "additionalProperties": true
+     }
+    },
+    "headers": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "quality": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "clip": {
+     "type": "object",
+     "required": [
+      "x",
+      "y",
+      "width",
+      "height"
+     ],
+     "properties": {
+      "x": {
+       "type": "number"
+      },
+      "y": {
+       "type": "number"
+      },
+      "width": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "height": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      }
+     }
+    },
+    "timeout": {
+     "type": "integer",
+     "minimum": 100
+    },
+    "wait_until": {
+     "type": "string",
+     "enum": [
+      "load",
+      "domcontentloaded",
+      "networkidle",
+      "networkidle2"
+     ],
+     "default": "load"
+    },
+    "wait_for_selector": {
+     "type": "string"
+    },
+    "emulate": {
+     "type": "object",
+     "properties": {
+      "color_scheme": {
+       "type": "string",
+       "enum": [
+        "light",
+        "dark"
+       ]
+      }
+     }
+    },
+    "omit_background": {
+     "type": "boolean",
+     "default": false
+    },
+    "selector": {
+     "type": "string"
+    },
+    "js": {
+     "type": "string"
+    },
+    "css": {
+     "type": "string"
+    },
+    "webhook_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "id": {
+     "type": "string"
+    }
+   },
+   "oneOf": [
+    {
+     "required": [
+      "url"
+     ]
+    },
+    {
+     "required": [
+      "html"
+     ]
+    }
+   ],
+   "not": {
+    "required": [
+     "url",
+     "html"
+    ]
+   },
+   "additionalProperties": false
+  }
+ },
+ {
+  "path": "/v1/image/thumbnail",
+  "method": "POST",
+  "file": "routes/v1/image/thumbnail.py",
+  "schema": "{\n    \"type\": \"object\",\n    \"properties\": {\n        \"frame_url\": {\"type\": \"string\", \"format\": \"uri\"},\n        \"video_url\": {\"type\": \"string\", \"format\": \"uri\"},\n        \"second\": {\"type\": \"number\", \"minimum\": 0},\n        \"layout\": {\"type\": \"string\", \"enum\": sorted(LAYOUTS)},\n        \"layouts\": {\"type\": \"array\", \"items\": {\"type\": \"string\", \"enum\": sorted(LAYOUTS)}, \"maxItems\": 3},\n        \"versions\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 3},\n        \"times\": {\"type\": \"array\", \"items\": {\"type\": \"number\", \"minimum\": 0}, \"maxItems\": 50},\n        \"platforms\": {\"type\": \"array\", \"items\": {\"type\": \"string\", \"enum\": list(service.PLATFORMS)}, \"minItems\": 1, \"uniqueItems\": True},\n        \"words\": {\"type\": \"string\", \"maxLength\": 120},\n        \"brand\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"primary\": COLOR, \"accent\": COLOR, \"text\": COLOR, \"background\": COLOR,\n                \"heading_font\": FONT, \"body_font\": FONT,\n                \"logo_url\": {\"type\": \"string\", \"format\": \"uri\"},\n                \"light_logo_url\": {\"type\": \"string\", \"format\": \"uri\"},\n            },\n            \"additionalProperties\": False,\n        },\n        \"text_style\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"all_caps\": {\"type\": \"boolean\"},\n                \"outline\": {\"type\": \"boolean\"},\n                \"weight\": {\"type\": \"integer\", \"enum\": [600, 700, 800, 900]},\n            },\n            \"additionalProperties\": False,\n        },\n        \"face\": {\n            \"type\": \"object\",\n            \"properties\": {\"x\": SHARE, \"y\": SHARE, \"width\": SHARE, \"height\": SHARE},\n            \"required\": [\"x\", \"y\", \"width\", \"height\"],\n        },\n        \"after_frame_url\": {\"type\": \"string\", \"format\": \"uri\"},\n        \"after_second\": {\"type\": \"number\", \"minimum\": 0},\n        \"episode\": {\"type\": \"string\", \"pattern\": \"^[A-Za-z0-9 #.-]{1,10}$\"},\n        \"point\": {\n            \"type\": \"object\",\n            \"properties\": {\"x\": SHARE, \"y\": SHARE},\n            \"required\": [\"x\", \"y\"],\n            \"additionalProperties\": False,\n        },\n        \"png\": {\"type\": \"boolean\"},\n        \"webhook_url\": {\"type\": \"string\", \"format\": \"uri\"},\n        \"id\": {\"type\": \"string\"},\n    },\n    \"required\": [\"layout\", \"platforms\"],\n    \"oneOf\": [{\"required\": [\"frame_url\"]}, {\"required\": [\"video_url\"]}],\n    \"additionalProperties\": False,\n}"
+ },
+ {
+  "path": "/v1/media/check",
+  "method": "POST",
+  "file": "routes/v1/media/check.py",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "media_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "max_seconds": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 7200
+    },
+    "webhook_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "media_url"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "path": "/v1/media/convert",
+  "method": "POST",
+  "file": "routes/v1/media/convert/media_convert.py",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "media_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "format": {
+     "type": "string"
+    },
+    "video_codec": {
+     "type": "string"
+    },
+    "video_preset": {
+     "type": "string"
+    },
+    "video_crf": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 51
+    },
+    "audio_codec": {
+     "type": "string"
+    },
+    "audio_bitrate": {
+     "type": "string"
+    },
+    "webhook_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "media_url",
+    "format"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "path": "/v1/media/transform/mp3",
+  "method": "POST",
+  "file": "routes/v1/media/convert/media_to_mp3.py",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "media_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "webhook_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "id": {
+     "type": "string"
+    },
+    "bitrate": {
+     "type": "string",
+     "pattern": "^[0-9]+k$"
+    },
+    "sample_rate": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "media_url"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "path": "/v1/BETA/media/download",
+  "method": "POST",
+  "file": "routes/v1/media/download.py",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "media_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "webhook_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "id": {
+     "type": "string"
+    },
+    "cookie": {
+     "type": "string",
+     "description": "Path to cookie file, URL to cookie file, or cookie string in Netscape format"
+    },
+    "cloud_upload": {
+     "type": "boolean"
+    },
+    "filename": {
+     "type": "string",
+     "description": "Where in the bucket to put the video (a key such as folder/name.mp4). Its name by default."
+    },
+    "format": {
+     "type": "object",
+     "properties": {
+      "quality": {
+       "type": "string"
+      },
+      "format_id": {
+       "type": "string"
+      },
+      "resolution": {
+       "type": "string"
+      },
+      "video_codec": {
+       "type": "string"
+      },
+      "audio_codec": {
+       "type": "string"
+      }
+     }
+    },
+    "audio": {
+     "type": "object",
+     "properties": {
+      "extract": {
+       "type": "boolean"
+      },
+      "format": {
+       "type": "string"
+      },
+      "quality": {
+       "type": "string"
+      }
+     }
+    },
+    "thumbnails": {
+     "type": "object",
+     "properties": {
+      "download": {
+       "type": "boolean"
+      },
+      "download_all": {
+       "type": "boolean"
+      },
+      "formats": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "convert": {
+       "type": "boolean"
+      },
+      "embed_in_audio": {
+       "type": "boolean"
+      }
+     }
+    },
+    "subtitles": {
+     "type": "object",
+     "properties": {
+      "download": {
+       "type": "boolean"
+      },
+      "languages": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "format": {
+       "type": "string",
+       "enum": [
+        "srt",
+        "vtt",
+        "json3"
+       ]
+      },
+      "cloud_upload": {
+       "type": "boolean"
+      }
+     }
+    },
+    "download": {
+     "type": "object",
+     "properties": {
+      "max_filesize": {
+       "type": "integer"
+      },
+      "rate_limit": {
+       "type": "string"
+      },
+      "retries": {
+       "type": "integer"
+      }
+     }
+    }
+   },
+   "required": [
+    "media_url"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "path": "/v1/media/generate/ass",
+  "method": "POST",
+  "file": "routes/v1/media/generate_ass.py",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "media_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "canvas_width": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "canvas_height": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "settings": {
+     "type": "object",
+     "properties": {
+      "line_color": {
+       "type": "string"
+      },
+      "word_color": {
+       "type": "string"
+      },
+      "outline_color": {
+       "type": "string"
+      },
+      "all_caps": {
+       "type": "boolean"
+      },
+      "max_words_per_line": {
+       "type": "integer"
+      },
+      "x": {
+       "type": "integer"
+      },
+      "y": {
+       "type": "integer"
+      },
+      "position": {
+       "type": "string",
+       "enum": [
+        "bottom_left",
+        "bottom_center",
+        "bottom_right",
+        "middle_left",
+        "middle_center",
+        "middle_right",
+        "top_left",
+        "top_center",
+        "top_right"
+       ]
+      },
+      "alignment": {
+       "type": "string",
+       "enum": [
+        "left",
+        "center",
+        "right"
+       ]
+      },
+      "font_family": {
+       "type": "string"
+      },
+      "font_size": {
+       "type": "integer"
+      },
+      "bold": {
+       "type": "boolean"
+      },
+      "italic": {
+       "type": "boolean"
+      },
+      "underline": {
+       "type": "boolean"
+      },
+      "strikeout": {
+       "type": "boolean"
+      },
+      "style": {
+       "type": "string",
+       "enum": [
+        "classic",
+        "karaoke",
+        "highlight",
+        "underline",
+        "word_by_word"
+       ]
+      },
+      "outline_width": {
+       "type": "integer"
+      },
+      "spacing": {
+       "type": "integer"
+      },
+      "angle": {
+       "type": "integer"
+      },
+      "shadow_offset": {
+       "type": "integer"
+      },
+      "box": {
+       "type": "boolean"
+      },
+      "box_color": {
+       "type": "string"
+      },
+      "box_padding": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 200
+      },
+      "pop": {
+       "type": "boolean"
+      }
+     },
+     "additionalProperties": false
+    },
+    "replace": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "find": {
+        "type": "string"
+       },
+       "replace": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "find",
+       "replace"
+      ]
+     }
+    },
+    "exclude_time_ranges": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "start": {
+        "type": "string"
+       },
+       "end": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "start",
+       "end"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "language": {
+     "type": "string"
+    },
+    "segments": {
+     "type": "array",
+     "maxItems": 20000,
+     "items": {
+      "type": "object",
+      "properties": {
+       "start": {
+        "type": "number",
+        "minimum": 0
+       },
+       "end": {
+        "type": "number",
+        "minimum": 0
+       },
+       "text": {
+        "type": "string"
+       },
+       "words": {
+        "type": "array",
+        "maxItems": 2000,
+        "items": {
+         "type": "object",
+         "properties": {
+          "word": {
+           "type": "string"
+          },
+          "start": {
+           "type": "number",
+           "minimum": 0
+          },
+          "end": {
+           "type": "number",
+           "minimum": 0
+          }
+         },
+         "required": [
+          "word",
+          "start",
+          "end"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "required": [
+       "start",
+       "end",
+       "words"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "webhook_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "id": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false,
+   "required": [
+    "media_url"
+   ],
+   "oneOf": [
+    {
+     "required": [
+      "canvas_width",
+      "canvas_height"
+     ]
+    },
+    {
+     "not": {
+      "anyOf": [
+       {
+        "required": [
+         "canvas_width"
+        ]
+       },
+       {
+        "required": [
+         "canvas_height"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "path": "/v1/media/look",
+  "method": "POST",
+  "file": "routes/v1/media/look.py",
+  "schema": "{\n    \"type\": \"object\",\n    \"properties\": {\n        \"media_url\": {\"type\": \"string\", \"format\": \"uri\"},\n        \"every\": {\"type\": \"number\", \"minimum\": 0.5, \"maximum\": 60},\n        \"cuts\": {\"type\": \"boolean\"},\n        \"frames\": {\"type\": \"boolean\"},\n        \"image_urls\": {\n            \"type\": \"array\",\n            \"maxItems\": service.MAX_IMAGES,\n            \"items\": {\"type\": \"string\", \"format\": \"uri\"},\n        },\n        \"texts\": {\n            \"type\": \"array\",\n            \"maxItems\": service.MAX_TEXTS,\n            \"items\": {\"type\": \"string\", \"maxLength\": 1000},\n        },\n        \"webhook_url\": {\"type\": \"string\", \"format\": \"uri\"},\n        \"id\": {\"type\": \"string\"},\n    },\n    \"anyOf\": [{\"required\": [\"media_url\"]}, {\"required\": [\"image_urls\"]}, {\"required\": [\"texts\"]}],\n    \"additionalProperties\": False,\n}"
+ },
+ {
+  "path": "/v1/media/transcribe",
+  "method": "POST",
+  "file": "routes/v1/media/media_transcribe.py",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "media_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "task": {
+     "type": "string",
+     "enum": [
+      "transcribe",
+      "translate"
+     ]
+    },
+    "include_text": {
+     "type": "boolean"
+    },
+    "include_srt": {
+     "type": "boolean"
+    },
+    "include_segments": {
+     "type": "boolean"
+    },
+    "word_timestamps": {
+     "type": "boolean"
+    },
+    "response_type": {
+     "type": "string",
+     "enum": [
+      "direct",
+      "cloud"
+     ]
+    },
+    "language": {
+     "type": "string"
+    },
+    "webhook_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "id": {
+     "type": "string"
+    },
+    "words_per_line": {
+     "type": "integer",
+     "minimum": 1
+    }
+   },
+   "required": [
+    "media_url"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "path": "/v1/media/metadata",
+  "method": "POST",
+  "file": "routes/v1/media/metadata.py",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "media_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "webhook_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "media_url"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "path": "/v1/media/silence",
+  "method": "POST",
+  "file": "routes/v1/media/silence.py",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "media_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "start": {
+     "type": "string"
+    },
+    "end": {
+     "type": "string"
+    },
+    "noise": {
+     "type": "string"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 0.1
+    },
+    "mono": {
+     "type": "boolean"
+    },
+    "webhook_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "media_url",
+    "duration"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "path": "/v1/s3/upload",
+  "method": "POST",
+  "file": "routes/v1/s3/upload.py",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "file_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "filename": {
+     "type": "string"
+    },
+    "public": {
+     "type": "boolean"
+    },
+    "download_headers": {
+     "type": "object"
+    },
+    "webhook_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "file_url"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "path": "/v1/storage/info",
+  "method": "POST",
+  "file": "routes/v1/storage/storage.py",
+  "schema": null
+ },
+ {
+  "path": "/v1/storage/sign",
+  "method": "POST",
+  "file": "routes/v1/storage/storage.py",
+  "schema": "{\n    \"type\": \"object\",\n    \"properties\": {\n        \"key\": KEY,\n        \"method\": {\"type\": \"string\", \"enum\": [\"GET\", \"PUT\", \"get\", \"put\"]},\n        \"expires_in\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": bucket.MAX_LINK_SECONDS},\n        \"download_name\": {\"type\": \"string\", \"maxLength\": 255},\n    },\n    \"required\": [\"key\"],\n    \"additionalProperties\": False,\n}"
+ },
+ {
+  "path": "/v1/storage/list",
+  "method": "POST",
+  "file": "routes/v1/storage/storage.py",
+  "schema": "{\n    \"type\": \"object\",\n    \"properties\": {\n        \"prefix\": {\"type\": \"string\", \"maxLength\": 1024},\n        \"folders\": {\"type\": \"boolean\"},\n        \"next_token\": {\"type\": [\"string\", \"null\"]},\n        \"max_keys\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": bucket.MAX_KEYS},\n    },\n    \"additionalProperties\": False,\n}"
+ },
+ {
+  "path": "/v1/storage/exists",
+  "method": "POST",
+  "file": "routes/v1/storage/storage.py",
+  "schema": "{\n    \"type\": \"object\", \"properties\": {\"key\": KEY}, \"required\": [\"key\"], \"additionalProperties\": False,\n}"
+ },
+ {
+  "path": "/v1/storage/copy",
+  "method": "POST",
+  "file": "routes/v1/storage/storage.py",
+  "schema": "{\n    \"type\": \"object\",\n    \"properties\": {\"source\": KEY, \"destination\": KEY},\n    \"required\": [\"source\", \"destination\"],\n    \"additionalProperties\": False,\n}"
+ },
+ {
+  "path": "/v1/storage/delete",
+  "method": "POST",
+  "file": "routes/v1/storage/storage.py",
+  "schema": "{\n    \"type\": \"object\",\n    \"properties\": {\"keys\": {\"type\": \"array\", \"items\": KEY, \"minItems\": 1, \"maxItems\": bucket.MAX_KEYS}},\n    \"required\": [\"keys\"],\n    \"additionalProperties\": False,\n}"
+ },
+ {
+  "path": "/v1/storage/folder",
+  "method": "POST",
+  "file": "routes/v1/storage/storage.py",
+  "schema": "{\n    \"type\": \"object\", \"properties\": {\"prefix\": KEY}, \"required\": [\"prefix\"], \"additionalProperties\": False,\n}"
+ },
+ {
+  "path": "/v1/storage/upload/start",
+  "method": "POST",
+  "file": "routes/v1/storage/storage.py",
+  "schema": "{\n    \"type\": \"object\",\n    \"properties\": {\"key\": KEY, \"content_type\": {\"type\": \"string\", \"maxLength\": 255}},\n    \"required\": [\"key\"],\n    \"additionalProperties\": False,\n}"
+ },
+ {
+  "path": "/v1/storage/upload/sign",
+  "method": "POST",
+  "file": "routes/v1/storage/storage.py",
+  "schema": "{\n    \"type\": \"object\",\n    \"properties\": {\n        \"key\": KEY,\n        \"upload_id\": UPLOAD_ID,\n        \"part_numbers\": {\"type\": \"array\", \"items\": PART_NUMBER, \"minItems\": 1,\n                         \"maxItems\": bucket.MAX_SIGNED_PARTS},\n        \"expires_in\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": bucket.MAX_LINK_SECONDS},\n    },\n    \"required\": [\"key\", \"upload_id\", \"part_numbers\"],\n    \"additionalProperties\": False,\n}"
+ },
+ {
+  "path": "/v1/storage/upload/complete",
+  "method": "POST",
+  "file": "routes/v1/storage/storage.py",
+  "schema": "{\n    \"type\": \"object\",\n    \"properties\": {\n        \"key\": KEY,\n        \"upload_id\": UPLOAD_ID,\n        \"parts\": {\n            \"type\": \"array\",\n            \"minItems\": 1,\n            \"maxItems\": bucket.MAX_PARTS,\n            \"items\": {\n                \"type\": \"object\",\n                \"properties\": {\"part_number\": PART_NUMBER, \"etag\": {\"type\": \"string\", \"minLength\": 1}},\n                \"required\": [\"part_number\", \"etag\"],\n                \"additionalProperties\": False,\n            },\n        },\n    },\n    \"required\": [\"key\", \"upload_id\", \"parts\"],\n    \"additionalProperties\": False,\n}"
+ },
+ {
+  "path": "/v1/storage/upload/abort",
+  "method": "POST",
+  "file": "routes/v1/storage/storage.py",
+  "schema": "{\n    \"type\": \"object\",\n    \"properties\": {\"key\": KEY, \"upload_id\": UPLOAD_ID},\n    \"required\": [\"key\", \"upload_id\"],\n    \"additionalProperties\": False,\n}"
+ },
+ {
+  "path": "/v1/toolkit/authenticate",
+  "method": "GET",
+  "file": "routes/v1/toolkit/authenticate.py",
+  "schema": null
+ },
+ {
+  "path": "/v1/toolkit/health",
+  "method": "GET",
+  "file": "routes/v1/toolkit/health.py",
+  "schema": null
+ },
+ {
+  "path": "/v1/toolkit/job/status",
+  "method": "POST",
+  "file": "routes/v1/toolkit/job_status.py",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "job_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "job_id"
+   ]
+  }
+ },
+ {
+  "path": "/v1/toolkit/jobs/status",
+  "method": "POST",
+  "file": "routes/v1/toolkit/jobs_status.py",
+  "schema": null
+ },
+ {
+  "path": "/v1/toolkit/test",
+  "method": "GET",
+  "file": "routes/v1/toolkit/test.py",
+  "schema": null
+ },
+ {
+  "path": "/v1/video/background",
+  "method": "POST",
+  "file": "routes/v1/video/background.py",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "video_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "mask_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "background": {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "enum": [
+        "blur",
+        "color",
+        "image",
+        "video"
+       ]
+      },
+      "url": {
+       "type": "string",
+       "format": "uri"
+      },
+      "color": {
+       "type": "string",
+       "pattern": "^#[0-9a-fA-F]{6}$"
+      },
+      "blur": {
+       "type": "number",
+       "minimum": 2,
+       "maximum": 80
+      }
+     },
+     "required": [
+      "type"
+     ],
+     "additionalProperties": false
+    },
+    "webhook_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "video_url",
+    "background"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "path": "/v1/video/caption",
+  "method": "POST",
+  "file": "routes/v1/video/caption_video.py",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "video_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "captions": {
+     "type": "string"
+    },
+    "settings": {
+     "type": "object",
+     "properties": {
+      "line_color": {
+       "type": "string"
+      },
+      "word_color": {
+       "type": "string"
+      },
+      "outline_color": {
+       "type": "string"
+      },
+      "all_caps": {
+       "type": "boolean"
+      },
+      "max_words_per_line": {
+       "type": "integer"
+      },
+      "x": {
+       "type": "integer"
+      },
+      "y": {
+       "type": "integer"
+      },
+      "position": {
+       "type": "string",
+       "enum": [
+        "bottom_left",
+        "bottom_center",
+        "bottom_right",
+        "middle_left",
+        "middle_center",
+        "middle_right",
+        "top_left",
+        "top_center",
+        "top_right"
+       ]
+      },
+      "alignment": {
+       "type": "string",
+       "enum": [
+        "left",
+        "center",
+        "right"
+       ]
+      },
+      "font_family": {
+       "type": "string"
+      },
+      "font_size": {
+       "type": "integer"
+      },
+      "bold": {
+       "type": "boolean"
+      },
+      "italic": {
+       "type": "boolean"
+      },
+      "underline": {
+       "type": "boolean"
+      },
+      "strikeout": {
+       "type": "boolean"
+      },
+      "style": {
+       "type": "string",
+       "enum": [
+        "classic",
+        "karaoke",
+        "highlight",
+        "underline",
+        "word_by_word"
+       ]
+      },
+      "outline_width": {
+       "type": "integer"
+      },
+      "spacing": {
+       "type": "integer"
+      },
+      "angle": {
+       "type": "integer"
+      },
+      "shadow_offset": {
+       "type": "integer"
+      },
+      "box": {
+       "type": "boolean"
+      },
+      "box_color": {
+       "type": "string"
+      },
+      "box_padding": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 200
+      },
+      "pop": {
+       "type": "boolean"
+      }
+     },
+     "additionalProperties": false
+    },
+    "replace": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "find": {
+        "type": "string"
+       },
+       "replace": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "find",
+       "replace"
+      ]
+     }
+    },
+    "exclude_time_ranges": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "start": {
+        "type": "string"
+       },
+       "end": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "start",
+       "end"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "webhook_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "id": {
+     "type": "string"
+    },
+    "language": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "video_url"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "path": "/v1/video/concatenate",
+  "method": "POST",
+  "file": "routes/v1/video/concatenate.py",
+  "schema": "{\n    \"type\": \"object\",\n    \"properties\": {\n        \"video_urls\": {\n            \"type\": \"array\",\n            \"items\": {\n                \"type\": \"object\",\n                \"properties\": {\n                    \"video_url\": {\"type\": \"string\", \"format\": \"uri\"},\n                    \"transition\": TRANSITION_SCHEMA\n                },\n                \"required\": [\"video_url\"]\n            },\n            \"minItems\": 1\n        },\n        \"transition\": TRANSITION_SCHEMA,\n        \"webhook_url\": {\"type\": \"string\", \"format\": \"uri\"},\n        \"id\": {\"type\": \"string\"}\n    },\n    \"required\": [\"video_urls\"],\n    \"additionalProperties\": False\n}"
+ },
+ {
+  "path": "/v1/video/cut",
+  "method": "POST",
+  "file": "routes/v1/video/cut.py",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "video_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "cuts": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "start": {
+        "type": "string"
+       },
+       "end": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "start",
+       "end"
+      ],
+      "additionalProperties": false
+     },
+     "minItems": 1
+    },
+    "video_codec": {
+     "type": "string"
+    },
+    "video_preset": {
+     "type": "string"
+    },
+    "video_crf": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 51
+    },
+    "audio_codec": {
+     "type": "string"
+    },
+    "audio_bitrate": {
+     "type": "string"
+    },
+    "webhook_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "video_url",
+    "cuts"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "path": "/v1/video/cutout",
+  "method": "POST",
+  "file": "routes/v1/video/cutout.py",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "video_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "webhook_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "video_url"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "path": "/v1/video/motion",
+  "method": "POST",
+  "file": "routes/v1/video/motion.py",
+  "schema": "SCHEMA"
+ },
+ {
+  "path": "/v1/video/motion/catalog",
+  "method": "GET",
+  "file": "routes/v1/video/motion.py",
+  "schema": null
+ },
+ {
+  "path": "/v1/video/reframe",
+  "method": "POST",
+  "file": "routes/v1/video/reframe.py",
+  "schema": "{\n    \"type\": \"object\",\n    \"properties\": {\n        \"video_url\": {\"type\": \"string\", \"format\": \"uri\"},\n        \"aspect\": {\"type\": \"string\", \"enum\": list(service.ASPECTS)},\n        \"follow\": {\"type\": \"string\", \"enum\": [\"speaker\", \"largest_face\", \"center\"]},\n        \"switch_after\": {\"type\": \"number\", \"minimum\": 0, \"maximum\": 10},\n        \"min_hold\": {\"type\": \"number\", \"minimum\": 0, \"maximum\": 30},\n        \"smoothing\": {\"type\": \"number\", \"minimum\": 0, \"maximum\": 10},\n        \"output_width\": {\"type\": \"integer\", \"minimum\": 144, \"maximum\": 4320},\n        \"path\": {\n            \"type\": \"array\",\n            \"minItems\": 1,\n            \"items\": {\n                \"type\": \"object\",\n                \"properties\": {\"time\": {\"type\": \"number\", \"minimum\": 0}, \"x\": {\"type\": \"number\", \"minimum\": 0}},\n                \"required\": [\"time\", \"x\"],\n                \"additionalProperties\": False,\n            },\n        },\n        \"webhook_url\": {\"type\": \"string\", \"format\": \"uri\"},\n        \"id\": {\"type\": \"string\"},\n    },\n    \"required\": [\"video_url\"],\n    \"additionalProperties\": False,\n}"
+ },
+ {
+  "path": "/v1/video/split",
+  "method": "POST",
+  "file": "routes/v1/video/split.py",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "video_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "splits": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "start": {
+        "type": "string"
+       },
+       "end": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "start",
+       "end"
+      ],
+      "additionalProperties": false
+     },
+     "minItems": 1
+    },
+    "video_codec": {
+     "type": "string"
+    },
+    "video_preset": {
+     "type": "string"
+    },
+    "video_crf": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 51
+    },
+    "audio_codec": {
+     "type": "string"
+    },
+    "audio_bitrate": {
+     "type": "string"
+    },
+    "webhook_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "video_url",
+    "splits"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "path": "/v1/video/sync/check",
+  "method": "POST",
+  "file": "routes/v1/video/sync_check.py",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "video_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "source_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "segments": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 2000,
+     "items": {
+      "type": "object",
+      "properties": {
+       "start": {
+        "type": "number",
+        "minimum": 0
+       },
+       "end": {
+        "type": "number",
+        "minimum": 0
+       },
+       "output": {
+        "type": "number",
+        "minimum": 0
+       }
+      },
+      "required": [
+       "start",
+       "end"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "rate": {
+     "type": "number",
+     "minimum": 10,
+     "maximum": 60
+    },
+    "lead_frames": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 30
+    },
+    "webhook_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "video_url",
+    "source_url",
+    "segments"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "path": "/v1/video/thumbnail",
+  "method": "POST",
+  "file": "routes/v1/video/thumbnail.py",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "video_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "second": {
+     "type": "number",
+     "minimum": 0
+    },
+    "webhook_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "video_url"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "path": "/v1/video/thumbnail/frames",
+  "method": "POST",
+  "file": "routes/v1/video/thumbnail_frames.py",
+  "schema": "{\n    \"type\": \"object\",\n    \"properties\": {\n        \"video_url\": {\"type\": \"string\", \"format\": \"uri\"},\n        \"count\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": service.MAX_COUNT},\n        \"times\": {\"type\": \"array\", \"items\": {\"type\": \"number\", \"minimum\": 0}, \"maxItems\": 50},\n        \"webhook_url\": {\"type\": \"string\", \"format\": \"uri\"},\n        \"id\": {\"type\": \"string\"},\n    },\n    \"required\": [\"video_url\"],\n    \"additionalProperties\": False,\n}"
+ },
+ {
+  "path": "/v1/video/trim",
+  "method": "POST",
+  "file": "routes/v1/video/trim.py",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "video_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "start": {
+     "type": "string"
+    },
+    "end": {
+     "type": "string"
+    },
+    "video_codec": {
+     "type": "string"
+    },
+    "video_preset": {
+     "type": "string"
+    },
+    "video_crf": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 51
+    },
+    "audio_codec": {
+     "type": "string"
+    },
+    "audio_bitrate": {
+     "type": "string"
+    },
+    "webhook_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "video_url"
+   ],
+   "additionalProperties": false
+  }
+ }
+]

@@ -1,4 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
+import { bodyOf } from '../../shared/body';
 
 const showForTranscribe = {
 	operation: ['transcribe'],
@@ -109,27 +110,26 @@ export const transcribeDescription: INodeProperties[] = [
 				description: 'Whether to include plain text transcription',
 			},
 			{
-				displayName: 'Max Words Per Line',
-				name: 'max_words_per_line',
-				type: 'number',
-				typeOptions: {
-					minValue: 1,
-				},
-				default: 10,
-				description: 'Maximum number of words per line in SRT file for better readability',
-			},
-			{
 				displayName: 'Word Timestamps',
 				name: 'word_timestamps',
 				type: 'boolean',
 				default: false,
 				description: 'Whether to include timestamps for individual words',
 			},
+			{
+				displayName: 'Words Per Line',
+				name: 'max_words_per_line',
+				type: 'number',
+				typeOptions: {
+					minValue: 1,
+				},
+				default: 10,
+				description: 'Most words per line in the SRT subtitles',
+			},
 		],
 		routing: {
 			send: {
 				type: 'body',
-				property: '={{Object.keys($value).length ? $value : undefined}}',
 				preSend: [
 					async function (this, requestOptions) {
 						const outputOptions = this.getNodeParameter('outputOptions') as {
@@ -140,19 +140,20 @@ export const transcribeDescription: INodeProperties[] = [
 							max_words_per_line?: number;
 						};
 						if (outputOptions.include_srt !== undefined) {
-							requestOptions.body.include_srt = outputOptions.include_srt;
+							bodyOf(requestOptions).include_srt = outputOptions.include_srt;
 						}
 						if (outputOptions.include_text !== undefined) {
-							requestOptions.body.include_text = outputOptions.include_text;
+							bodyOf(requestOptions).include_text = outputOptions.include_text;
 						}
 						if (outputOptions.include_segments !== undefined) {
-							requestOptions.body.include_segments = outputOptions.include_segments;
+							bodyOf(requestOptions).include_segments = outputOptions.include_segments;
 						}
 						if (outputOptions.word_timestamps !== undefined) {
-							requestOptions.body.word_timestamps = outputOptions.word_timestamps;
+							bodyOf(requestOptions).word_timestamps = outputOptions.word_timestamps;
 						}
 						if (outputOptions.max_words_per_line !== undefined) {
-							requestOptions.body.max_words_per_line = outputOptions.max_words_per_line;
+							// The toolkit's field is words_per_line; the parameter keeps its 0.1.8 name.
+							bodyOf(requestOptions).words_per_line = outputOptions.max_words_per_line;
 						}
 						return requestOptions;
 					},

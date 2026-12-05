@@ -1,4 +1,5 @@
-import type { INodeProperties } from 'n8n-workflow';
+import type { IDataObject, INodeProperties } from 'n8n-workflow';
+import { bodyOf } from '../../shared/body';
 
 const showForUpload = {
 	operation: ['upload'],
@@ -33,7 +34,8 @@ export const uploadDescription: INodeProperties[] = [
 		},
 		default: '',
 		placeholder: 'custom-name.mp4',
-		description: 'Custom filename to use for the uploaded file. If not provided, the original filename will be used.',
+		description:
+			'Custom filename to use for the uploaded file. If not provided, the original filename will be used.',
 		routing: {
 			send: {
 				type: 'body',
@@ -55,6 +57,61 @@ export const uploadDescription: INodeProperties[] = [
 			send: {
 				type: 'body',
 				property: 'public',
+			},
+		},
+	},
+	{
+		displayName: 'Download Headers',
+		name: 'downloadHeaders',
+		type: 'fixedCollection',
+		displayOptions: {
+			show: showForUpload,
+		},
+		default: {},
+		placeholder: 'Add Header',
+		description:
+			'Headers the toolkit sends when it downloads the file, for example to sign in to a private source',
+		typeOptions: {
+			multipleValues: true,
+		},
+		options: [
+			{
+				name: 'headers',
+				displayName: 'Headers',
+				values: [
+					{
+						displayName: 'Name',
+						name: 'name',
+						type: 'string',
+						default: '',
+						placeholder: 'e.g. Authorization',
+					},
+					{
+						displayName: 'Value',
+						name: 'value',
+						type: 'string',
+						typeOptions: { password: true },
+						default: '',
+					},
+				],
+			},
+		],
+		routing: {
+			send: {
+				type: 'body',
+				preSend: [
+					async function (this, requestOptions) {
+						const data = this.getNodeParameter('downloadHeaders', {}) as {
+							headers?: Array<{ name: string; value: string }>;
+						};
+						const headers: IDataObject = {};
+						for (const header of data.headers ?? []) {
+							if (header.name) headers[header.name] = header.value;
+						}
+						if (Object.keys(headers).length) bodyOf(requestOptions).download_headers = headers;
+						return requestOptions;
+					},
+				],
 			},
 		},
 	},

@@ -1,4 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
+import { bodyOf } from '../../shared/body';
 
 const showForConvert = {
 	operation: ['convert'],
@@ -83,8 +84,11 @@ export const convertDescription: INodeProperties[] = [
 				type: 'body',
 				preSend: [
 					async function (this, requestOptions) {
-						const options = this.getNodeParameter('conversionOptions') as Record<string, string | number>;
-						Object.assign(requestOptions.body, options);
+						const options = this.getNodeParameter('conversionOptions') as Record<
+							string,
+							string | number
+						>;
+						Object.assign(bodyOf(requestOptions), options);
 						return requestOptions;
 					},
 				],

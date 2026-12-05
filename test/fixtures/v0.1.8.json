@@ -1,0 +1,700 @@
+{
+	"name": "ncaToolkit",
+	"credentials": ["ncaToolkitApi"],
+	"parameters": [
+		{
+			"path": "resource",
+			"type": "options",
+			"resource": null,
+			"operation": null,
+			"values": ["audio", "media", "s3", "status", "video"],
+			"default": "media"
+		},
+		{
+			"path": "operation",
+			"type": "options",
+			"resource": ["media"],
+			"operation": null,
+			"values": ["convert", "convertMp3", "silence", "metadata", "transcribe"],
+			"default": "transcribe"
+		},
+		{
+			"path": "mediaUrl",
+			"type": "string",
+			"resource": ["media"],
+			"operation": null,
+			"default": ""
+		},
+		{
+			"path": "task",
+			"type": "options",
+			"resource": ["media"],
+			"operation": ["transcribe"],
+			"values": ["transcribe", "translate"],
+			"default": "transcribe"
+		},
+		{
+			"path": "language",
+			"type": "string",
+			"resource": ["media"],
+			"operation": ["transcribe"],
+			"default": "en"
+		},
+		{
+			"path": "responseType",
+			"type": "options",
+			"resource": ["media"],
+			"operation": ["transcribe"],
+			"values": ["direct", "cloud"],
+			"default": "direct"
+		},
+		{
+			"path": "outputOptions",
+			"type": "collection",
+			"resource": ["media"],
+			"operation": ["transcribe"]
+		},
+		{
+			"path": "outputOptions.include_segments",
+			"type": "boolean",
+			"resource": null,
+			"operation": null,
+			"default": false
+		},
+		{
+			"path": "outputOptions.include_srt",
+			"type": "boolean",
+			"resource": null,
+			"operation": null,
+			"default": true
+		},
+		{
+			"path": "outputOptions.include_text",
+			"type": "boolean",
+			"resource": null,
+			"operation": null,
+			"default": true
+		},
+		{
+			"path": "outputOptions.max_words_per_line",
+			"type": "number",
+			"resource": null,
+			"operation": null,
+			"default": 10
+		},
+		{
+			"path": "outputOptions.word_timestamps",
+			"type": "boolean",
+			"resource": null,
+			"operation": null,
+			"default": false
+		},
+		{
+			"path": "format",
+			"type": "string",
+			"resource": ["media"],
+			"operation": ["convert"],
+			"default": "mp4"
+		},
+		{
+			"path": "conversionOptions",
+			"type": "collection",
+			"resource": ["media"],
+			"operation": ["convert"]
+		},
+		{
+			"path": "conversionOptions.audio_bitrate",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": "128k"
+		},
+		{
+			"path": "conversionOptions.audio_codec",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": "aac"
+		},
+		{
+			"path": "conversionOptions.video_codec",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": "libx264"
+		},
+		{
+			"path": "conversionOptions.video_crf",
+			"type": "number",
+			"resource": null,
+			"operation": null,
+			"default": 23
+		},
+		{
+			"path": "conversionOptions.video_preset",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": "medium"
+		},
+		{
+			"path": "bitrate",
+			"type": "string",
+			"resource": ["media"],
+			"operation": ["convertMp3"],
+			"default": "128k"
+		},
+		{
+			"path": "duration",
+			"type": "number",
+			"resource": ["media"],
+			"operation": ["silence"],
+			"default": 0.5
+		},
+		{
+			"path": "detectionOptions",
+			"type": "collection",
+			"resource": ["media"],
+			"operation": ["silence"]
+		},
+		{
+			"path": "detectionOptions.start",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": ""
+		},
+		{
+			"path": "detectionOptions.end",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": ""
+		},
+		{
+			"path": "detectionOptions.noise",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": "-30dB"
+		},
+		{
+			"path": "detectionOptions.mono",
+			"type": "boolean",
+			"resource": null,
+			"operation": null,
+			"default": true
+		},
+		{
+			"path": "operation",
+			"type": "options",
+			"resource": ["video"],
+			"operation": null,
+			"values": ["caption", "concatenate", "cut", "thumbnail", "split", "trim"],
+			"default": "caption"
+		},
+		{
+			"path": "videoUrl",
+			"type": "string",
+			"resource": ["video"],
+			"operation": ["caption", "trim", "split", "cut", "thumbnail"],
+			"default": ""
+		},
+		{
+			"path": "captions",
+			"type": "string",
+			"resource": ["video"],
+			"operation": ["caption"],
+			"default": ""
+		},
+		{
+			"path": "language",
+			"type": "string",
+			"resource": ["video"],
+			"operation": ["caption"],
+			"default": "auto"
+		},
+		{
+			"path": "settings",
+			"type": "collection",
+			"resource": ["video"],
+			"operation": ["caption"]
+		},
+		{
+			"path": "settings.alignment",
+			"type": "options",
+			"resource": null,
+			"operation": null,
+			"values": ["left", "center", "right"],
+			"default": "center"
+		},
+		{
+			"path": "settings.all_caps",
+			"type": "boolean",
+			"resource": null,
+			"operation": null,
+			"default": false
+		},
+		{
+			"path": "settings.angle",
+			"type": "number",
+			"resource": null,
+			"operation": null,
+			"default": 0
+		},
+		{
+			"path": "settings.bold",
+			"type": "boolean",
+			"resource": null,
+			"operation": null,
+			"default": false
+		},
+		{
+			"path": "settings.font_family",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": ""
+		},
+		{
+			"path": "settings.font_size",
+			"type": "number",
+			"resource": null,
+			"operation": null,
+			"default": 24
+		},
+		{
+			"path": "settings.italic",
+			"type": "boolean",
+			"resource": null,
+			"operation": null,
+			"default": false
+		},
+		{
+			"path": "settings.line_color",
+			"type": "color",
+			"resource": null,
+			"operation": null,
+			"default": ""
+		},
+		{
+			"path": "settings.max_words_per_line",
+			"type": "number",
+			"resource": null,
+			"operation": null,
+			"default": 10
+		},
+		{
+			"path": "settings.outline_color",
+			"type": "color",
+			"resource": null,
+			"operation": null,
+			"default": ""
+		},
+		{
+			"path": "settings.outline_width",
+			"type": "number",
+			"resource": null,
+			"operation": null,
+			"default": 0
+		},
+		{
+			"path": "settings.position",
+			"type": "options",
+			"resource": null,
+			"operation": null,
+			"values": [
+				"bottom_center",
+				"bottom_left",
+				"bottom_right",
+				"middle_center",
+				"middle_left",
+				"middle_right",
+				"top_center",
+				"top_left",
+				"top_right"
+			],
+			"default": "bottom_center"
+		},
+		{
+			"path": "settings.shadow_offset",
+			"type": "number",
+			"resource": null,
+			"operation": null,
+			"default": 0
+		},
+		{
+			"path": "settings.spacing",
+			"type": "number",
+			"resource": null,
+			"operation": null,
+			"default": 0
+		},
+		{
+			"path": "settings.strikeout",
+			"type": "boolean",
+			"resource": null,
+			"operation": null,
+			"default": false
+		},
+		{
+			"path": "settings.style",
+			"type": "options",
+			"resource": null,
+			"operation": null,
+			"values": ["classic", "highlight", "karaoke", "underline", "word_by_word"],
+			"default": "classic"
+		},
+		{
+			"path": "settings.underline",
+			"type": "boolean",
+			"resource": null,
+			"operation": null,
+			"default": false
+		},
+		{
+			"path": "settings.word_color",
+			"type": "color",
+			"resource": null,
+			"operation": null,
+			"default": ""
+		},
+		{
+			"path": "settings.x",
+			"type": "number",
+			"resource": null,
+			"operation": null,
+			"default": 0
+		},
+		{
+			"path": "settings.y",
+			"type": "number",
+			"resource": null,
+			"operation": null,
+			"default": 0
+		},
+		{
+			"path": "replace",
+			"type": "fixedCollection",
+			"resource": ["video"],
+			"operation": ["caption"]
+		},
+		{
+			"path": "replace.replacements.find",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": ""
+		},
+		{
+			"path": "replace.replacements.replace",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": ""
+		},
+		{
+			"path": "excludeTimeRanges",
+			"type": "fixedCollection",
+			"resource": ["video"],
+			"operation": ["caption"]
+		},
+		{
+			"path": "excludeTimeRanges.ranges.start",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": ""
+		},
+		{
+			"path": "excludeTimeRanges.ranges.end",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": ""
+		},
+		{
+			"path": "start",
+			"type": "string",
+			"resource": ["video"],
+			"operation": ["trim"],
+			"default": ""
+		},
+		{
+			"path": "end",
+			"type": "string",
+			"resource": ["video"],
+			"operation": ["trim"],
+			"default": ""
+		},
+		{
+			"path": "encodingOptions",
+			"type": "collection",
+			"resource": ["video"],
+			"operation": ["trim"]
+		},
+		{
+			"path": "encodingOptions.audio_bitrate",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": "128k"
+		},
+		{
+			"path": "encodingOptions.audio_codec",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": "aac"
+		},
+		{
+			"path": "encodingOptions.video_codec",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": "libx264"
+		},
+		{
+			"path": "encodingOptions.video_crf",
+			"type": "number",
+			"resource": null,
+			"operation": null,
+			"default": 23
+		},
+		{
+			"path": "encodingOptions.video_preset",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": "medium"
+		},
+		{
+			"path": "splits",
+			"type": "fixedCollection",
+			"resource": ["video"],
+			"operation": ["split"]
+		},
+		{
+			"path": "splits.splitSegments.start",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": ""
+		},
+		{
+			"path": "splits.splitSegments.end",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": ""
+		},
+		{
+			"path": "encodingOptions",
+			"type": "collection",
+			"resource": ["video"],
+			"operation": ["split"]
+		},
+		{
+			"path": "encodingOptions.audio_bitrate",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": "128k"
+		},
+		{
+			"path": "encodingOptions.audio_codec",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": "aac"
+		},
+		{
+			"path": "encodingOptions.video_codec",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": "libx264"
+		},
+		{
+			"path": "encodingOptions.video_crf",
+			"type": "number",
+			"resource": null,
+			"operation": null,
+			"default": 23
+		},
+		{
+			"path": "encodingOptions.video_preset",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": "medium"
+		},
+		{
+			"path": "cuts",
+			"type": "fixedCollection",
+			"resource": ["video"],
+			"operation": ["cut"]
+		},
+		{
+			"path": "cuts.cutSegments.start",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": ""
+		},
+		{
+			"path": "cuts.cutSegments.end",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": ""
+		},
+		{
+			"path": "encodingOptions",
+			"type": "collection",
+			"resource": ["video"],
+			"operation": ["cut"]
+		},
+		{
+			"path": "encodingOptions.audio_bitrate",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": "128k"
+		},
+		{
+			"path": "encodingOptions.audio_codec",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": "aac"
+		},
+		{
+			"path": "encodingOptions.video_codec",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": "libx264"
+		},
+		{
+			"path": "encodingOptions.video_crf",
+			"type": "number",
+			"resource": null,
+			"operation": null,
+			"default": 23
+		},
+		{
+			"path": "encodingOptions.video_preset",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": "medium"
+		},
+		{
+			"path": "videoUrls",
+			"type": "fixedCollection",
+			"resource": ["video"],
+			"operation": ["concatenate"]
+		},
+		{
+			"path": "videoUrls.videos.video_url",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": ""
+		},
+		{
+			"path": "second",
+			"type": "number",
+			"resource": ["video"],
+			"operation": ["thumbnail"],
+			"default": 0
+		},
+		{
+			"path": "operation",
+			"type": "options",
+			"resource": ["audio"],
+			"operation": null,
+			"values": ["concatenate"],
+			"default": "concatenate"
+		},
+		{
+			"path": "audioUrls",
+			"type": "fixedCollection",
+			"resource": ["audio"],
+			"operation": ["concatenate"]
+		},
+		{
+			"path": "audioUrls.audios.audio_url",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": ""
+		},
+		{
+			"path": "operation",
+			"type": "options",
+			"resource": ["s3"],
+			"operation": null,
+			"values": ["upload"],
+			"default": "upload"
+		},
+		{
+			"path": "fileUrl",
+			"type": "string",
+			"resource": ["s3"],
+			"operation": ["upload"],
+			"default": ""
+		},
+		{
+			"path": "filename",
+			"type": "string",
+			"resource": ["s3"],
+			"operation": ["upload"],
+			"default": ""
+		},
+		{
+			"path": "public",
+			"type": "boolean",
+			"resource": ["s3"],
+			"operation": ["upload"],
+			"default": false
+		},
+		{
+			"path": "operation",
+			"type": "options",
+			"resource": ["status"],
+			"operation": null,
+			"values": ["jobStatus", "jobsStatus"],
+			"default": "jobStatus"
+		},
+		{
+			"path": "jobId",
+			"type": "string",
+			"resource": ["status"],
+			"operation": ["jobStatus"],
+			"default": ""
+		},
+		{
+			"path": "sinceSeconds",
+			"type": "number",
+			"resource": ["status"],
+			"operation": ["jobsStatus"],
+			"default": 600
+		},
+		{
+			"path": "webhookUrl",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": ""
+		},
+		{
+			"path": "customJobId",
+			"type": "string",
+			"resource": null,
+			"operation": null,
+			"default": ""
+		}
+	]
+}

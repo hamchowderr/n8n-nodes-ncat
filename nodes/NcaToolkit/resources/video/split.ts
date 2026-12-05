@@ -1,4 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
+import { bodyOf } from '../../shared/body';
 
 const showForSplit = {
 	operation: ['split'],
@@ -48,12 +49,13 @@ export const splitDescription: INodeProperties[] = [
 		routing: {
 			send: {
 				type: 'body',
-				property: 'splits',
 				preSend: [
 					async function (this, requestOptions) {
-						const splitData = this.getNodeParameter('splits') as { splitSegments?: Array<{ start: string; end: string }> };
+						const splitData = this.getNodeParameter('splits') as {
+							splitSegments?: Array<{ start: string; end: string }>;
+						};
 						if (splitData.splitSegments && splitData.splitSegments.length > 0) {
-							requestOptions.body.splits = splitData.splitSegments;
+							bodyOf(requestOptions).splits = splitData.splitSegments;
 						}
 						return requestOptions;
 					},
@@ -120,8 +122,11 @@ export const splitDescription: INodeProperties[] = [
 				type: 'body',
 				preSend: [
 					async function (this, requestOptions) {
-						const options = this.getNodeParameter('encodingOptions') as Record<string, string | number>;
-						Object.assign(requestOptions.body, options);
+						const options = this.getNodeParameter('encodingOptions') as Record<
+							string,
+							string | number
+						>;
+						Object.assign(bodyOf(requestOptions), options);
 						return requestOptions;
 					},
 				],
