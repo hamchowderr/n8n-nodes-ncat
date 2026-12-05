@@ -104,11 +104,15 @@ export class NcaToolkit implements INodeType {
 			// Storage requests and Get Health answer at once and accept neither field.
 			{
 				...webhookUrlField,
-				displayOptions: { hide: { resource: ['storage'], operation: ['health'] } },
+				displayOptions: {
+					hide: { resource: ['storage'], operation: ['health', 'carouselCatalog'] },
+				},
 			},
 			{
 				...customJobIdField,
-				displayOptions: { hide: { resource: ['storage'], operation: ['health'] } },
+				displayOptions: {
+					hide: { resource: ['storage'], operation: ['health', 'carouselCatalog'] },
+				},
 			},
 		],
 	};
