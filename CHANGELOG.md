@@ -1,0 +1,33 @@
+# Changelog
+
+All notable changes to this package are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
+
+## [0.2.0] - 2026-12-05
+
+The node now follows [Chowderr's fork](https://github.com/hamchowderr/no-code-architects-toolkit) of the No-Code Architects Toolkit. Workflows made with 0.1.x keep working: they stay on node version 1, with the same parameters and output.
+
+### Added
+
+- Node version 1.1, the default for new nodes. Its **Simplify** option (on by default) returns only the toolkit's result instead of the full response envelope. Version 1 has the option too, off by default.
+- Video: Add Motion Graphics, Get Motion Catalog, Reframe Video, Replace Background, Cut Out Speaker, Check Lip Sync, Pick Thumbnail Frames.
+- Audio: Align, Find Beats.
+- Media: Check Footage, Get CLIP Vectors, Download, Generate ASS Subtitles.
+- Image: Create Carousel, Get Carousel Catalog, Create Thumbnail, Screenshot Webpage.
+- FFmpeg › Compose, Code › Execute Python, Google Cloud Storage › Upload, Status › Get Health.
+- Storage: Get Info, Get Many, Check Exists, Get Signed Link, Copy, Delete, Create Folder, and multipart uploads (Start, Sign Parts, Complete, Abort).
+- Caption Video: box, box color, box padding and pop styles. Concatenate Videos: per-video and global transitions. Convert to MP3: sample rate. S3 Upload: download headers.
+
+### Fixed
+
+- Transcribe sent `max_words_per_line`, which the toolkit refuses. It now sends `words_per_line`.
+- Caption, Concatenate and other operations sent empty lists such as `replace: {}`, which the toolkit refuses. Empty fields are now left out.
+- Get Health and other GET requests no longer send a JSON content type with no body.
+
+### Changed
+
+- Clearer descriptions for every field, written to be read by people and AI agents.
+- Builds with `@n8n/node-cli` 1.4 in strict mode. Releases are published from GitHub Actions with npm provenance.
+
+## [0.1.8] - 2025-11-18
+
+- Last version published by hand. See the git history for 0.1.0 to 0.1.8.
