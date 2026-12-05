@@ -30,8 +30,14 @@ function current(): Snapshot[] {
 						: undefined,
 				default: typeof property.default === 'object' ? undefined : property.default,
 			});
-			if (Array.isArray(property.options) && property.type !== 'options' && property.type !== 'multiOptions') {
-				for (const option of property.options as Array<INodeProperties & { values?: INodeProperties[] }>) {
+			if (
+				Array.isArray(property.options) &&
+				property.type !== 'options' &&
+				property.type !== 'multiOptions'
+			) {
+				for (const option of property.options as Array<
+					INodeProperties & { values?: INodeProperties[] }
+				>) {
 					if (option.values) walk(option.values, `${prefix}${property.name}.${option.name}.`);
 					else if (option.type) walk([option], `${prefix}${property.name}.`);
 				}
@@ -71,10 +77,16 @@ describe('0.1.8 compatibility', () => {
 		}
 		// Option values only grow, and defaults never change.
 		for (const value of parameter.values ?? []) {
-			expect(matches.some((p) => p.values?.includes(value)), `${parameter.path} = ${value}`).toBe(true);
+			expect(
+				matches.some((p) => p.values?.includes(value)),
+				`${parameter.path} = ${value}`,
+			).toBe(true);
 		}
 		if (parameter.default !== undefined) {
-			expect(matches.some((p) => p.default === parameter.default), `${parameter.path} default`).toBe(true);
+			expect(
+				matches.some((p) => p.default === parameter.default),
+				`${parameter.path} default`,
+			).toBe(true);
 		}
 	});
 });

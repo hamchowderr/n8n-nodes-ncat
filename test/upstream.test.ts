@@ -75,7 +75,11 @@ describe('upstream operations', () => {
 
 	it('Generate ASS reads segments from JSON text', async () => {
 		const body = await bodyFor('media', 'generateAss', {
-			assFields: { segments: '[{"start":0,"end":1,"words":[]}]', canvas_width: 1080, canvas_height: 1920 },
+			assFields: {
+				segments: '[{"start":0,"end":1,"words":[]}]',
+				canvas_width: 1080,
+				canvas_height: 1920,
+			},
 		});
 		expect(body).toEqual({
 			segments: [{ start: 0, end: 1, words: [] }],

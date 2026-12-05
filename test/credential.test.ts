@@ -5,7 +5,10 @@ const credential = new NcaToolkitApi();
 
 describe('NcaToolkitApi', () => {
 	it('tests against the authenticate route', () => {
-		expect(credential.test.request).toMatchObject({ method: 'GET', url: '/v1/toolkit/authenticate' });
+		expect(credential.test.request).toMatchObject({
+			method: 'GET',
+			url: '/v1/toolkit/authenticate',
+		});
 	});
 
 	it('marks only the API key as secret', () => {
