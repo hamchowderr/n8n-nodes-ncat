@@ -49,7 +49,6 @@ export const cutDescription: INodeProperties[] = [
 		routing: {
 			send: {
 				type: 'body',
-				property: 'cuts',
 				preSend: [
 					async function (this, requestOptions) {
 						const cutData = this.getNodeParameter('cuts') as { cutSegments?: Array<{ start: string; end: string }> };

@@ -86,6 +86,28 @@ export const captionDescription: INodeProperties[] = [
 				description: 'Whether to use bold text',
 			},
 			{
+				displayName: 'Box',
+				name: 'box',
+				type: 'boolean',
+				default: false,
+				description: 'Whether each caption line sits on a solid box instead of an outline',
+			},
+			{
+				displayName: 'Box Color',
+				name: 'box_color',
+				type: 'color',
+				default: '#000000',
+				description: "The box's colour when 'Box' is on",
+			},
+			{
+				displayName: 'Box Padding',
+				name: 'box_padding',
+				type: 'number',
+				typeOptions: { minValue: 0, maxValue: 200 },
+				default: 0,
+				description: 'Space around the words inside the box, in pixels. Left out, the toolkit uses a fifth of the font size.',
+			},
+			{
 				displayName: 'Font Family',
 				name: 'font_family',
 				type: 'string',
@@ -136,6 +158,13 @@ export const captionDescription: INodeProperties[] = [
 				type: 'number',
 				default: 0,
 				description: 'Text outline width',
+			},
+			{
+				displayName: 'Pop',
+				name: 'pop',
+				type: 'boolean',
+				default: false,
+				description: "Whether captions pop in (grow from 70% in 90 ms). Works with the Classic, Karaoke and Word by Word styles.",
 			},
 			{
 				displayName: 'Position',
@@ -266,7 +295,6 @@ export const captionDescription: INodeProperties[] = [
 		routing: {
 			send: {
 				type: 'body',
-				property: 'replace',
 				preSend: [
 					async function (this, requestOptions) {
 						const replaceData = this.getNodeParameter('replace') as { replacements?: Array<{ find: string; replace: string }> };
@@ -318,7 +346,6 @@ export const captionDescription: INodeProperties[] = [
 		routing: {
 			send: {
 				type: 'body',
-				property: 'exclude_time_ranges',
 				preSend: [
 					async function (this, requestOptions) {
 						const rangeData = this.getNodeParameter('excludeTimeRanges') as { ranges?: Array<{ start: string; end: string }> };

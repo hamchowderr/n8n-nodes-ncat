@@ -40,7 +40,6 @@ export const concatenateDescription: INodeProperties[] = [
 		routing: {
 			send: {
 				type: 'body',
-				property: 'audio_urls',
 				preSend: [
 					async function (this, requestOptions) {
 						const audioData = this.getNodeParameter('audioUrls') as { audios?: Array<{ audio_url: string }> };

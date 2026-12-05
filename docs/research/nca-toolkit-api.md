@@ -124,4 +124,4 @@ Fork changes to endpoints the node already covers (ncat-8xb):
 
 ## 7. Open items
 
-- Verify the sync/async behaviour live on the hosted toolkit (timeouts on long sync jobs through Coolify's proxy).
+- Run `/tmp`-free harness: built node through n8n-core RoutingNode, bodies checked against the route schemas (see the PR for ncat-8xb). Verify the sync/async behaviour live on the hosted toolkit (timeouts on long sync jobs through Coolify's proxy).

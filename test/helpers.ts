@@ -1,4 +1,10 @@
-import type { INodeProperties, INodePropertyOptions } from 'n8n-workflow';
+import type {
+	IDataObject,
+	IExecuteSingleFunctions,
+	IHttpRequestOptions,
+	INodeProperties,
+	INodePropertyOptions,
+} from 'n8n-workflow';
 import { NcaToolkit } from '../nodes/NcaToolkit/NcaToolkit.node';
 import routes from '../docs/research/nca-toolkit-routes.json';
 
@@ -50,4 +56,35 @@ export function propertiesFor(resource: string, operation: string): INodePropert
 		const ops = show.operation as string[] | undefined;
 		return (!resources || resources.includes(resource)) && (!ops || ops.includes(operation));
 	});
+}
+
+/** Runs every preSend of the operation's properties with the given parameters; returns the body. */
+export async function bodyFor(
+	resource: string,
+	operation: string,
+	parameters: IDataObject,
+): Promise<IDataObject> {
+	const getNodeParameter = (name: string, fallback?: unknown) =>
+		name in parameters ? parameters[name] : fallback;
+	const partial: Partial<IExecuteSingleFunctions> = {
+		getNode: () => ({
+			id: 'node-1',
+			name: 'NCA Toolkit',
+			type: 'n8n-nodes-ncat.ncaToolkit',
+			typeVersion: 1,
+			position: [0, 0],
+			parameters: {},
+		}),
+		getItemIndex: () => 0,
+		getNodeParameter: getNodeParameter as IExecuteSingleFunctions['getNodeParameter'],
+	};
+	const ctx = partial as IExecuteSingleFunctions;
+	let options: IHttpRequestOptions = { url: '', body: {} };
+	for (const property of propertiesFor(resource, operation)) {
+		if (!(property.name in parameters)) continue;
+		for (const preSend of property.routing?.send?.preSend ?? []) {
+			options = await preSend.call(ctx, options);
+		}
+	}
+	return options.body as IDataObject;
 }

@@ -49,7 +49,6 @@ export const splitDescription: INodeProperties[] = [
 		routing: {
 			send: {
 				type: 'body',
-				property: 'splits',
 				preSend: [
 					async function (this, requestOptions) {
 						const splitData = this.getNodeParameter('splits') as { splitSegments?: Array<{ start: string; end: string }> };
