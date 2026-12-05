@@ -50,6 +50,13 @@ export function operations() {
 /** Top-level properties shown for an operation. */
 export function propertiesFor(resource: string, operation: string): INodeProperties[] {
 	return description.properties.filter((property) => {
+		const hidden = property.displayOptions?.hide;
+		if (
+			hidden &&
+			((hidden.resource as string[] | undefined)?.includes(resource) ||
+				(hidden.operation as string[] | undefined)?.includes(operation))
+		)
+			return false;
 		const show = property.displayOptions?.show;
 		if (!show) return true;
 		const resources = show.resource as string[] | undefined;

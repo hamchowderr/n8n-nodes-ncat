@@ -42,7 +42,9 @@ export const concatenateDescription: INodeProperties[] = [
 				type: 'body',
 				preSend: [
 					async function (this, requestOptions) {
-						const audioData = this.getNodeParameter('audioUrls') as { audios?: Array<{ audio_url: string }> };
+						const audioData = this.getNodeParameter('audioUrls') as {
+							audios?: Array<{ audio_url: string }>;
+						};
 						if (audioData.audios && audioData.audios.length > 0) {
 							bodyOf(requestOptions).audio_urls = audioData.audios;
 						}

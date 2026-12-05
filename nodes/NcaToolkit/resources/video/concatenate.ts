@@ -78,7 +78,8 @@ export const concatenateDescription: INodeProperties[] = [
 						type: 'options',
 						options: [{ name: 'Default', value: '' }, ...transitionTypes],
 						default: '',
-						description: "The transition into the next video. Default uses the node's 'Transition'.",
+						description:
+							"The transition into the next video. Default uses the node's 'Transition'.",
 					},
 					{
 						displayName: 'Transition Seconds',
@@ -86,7 +87,8 @@ export const concatenateDescription: INodeProperties[] = [
 						type: 'number',
 						typeOptions: { minValue: 0, maxValue: 2, numberPrecision: 1 },
 						default: 0,
-						description: 'Length of that transition, 0.1 to 2 seconds. 0 uses the toolkit default (0.5).',
+						description:
+							'Length of that transition, 0.1 to 2 seconds. 0 uses the toolkit default (0.5).',
 					},
 					{
 						displayName: 'Dip Color',
@@ -154,7 +156,8 @@ export const concatenateDescription: INodeProperties[] = [
 				type: 'number',
 				typeOptions: { minValue: 0.1, maxValue: 2, numberPrecision: 1 },
 				default: 0.5,
-				description: 'Length of each transition. Never longer than half of either video next to it.',
+				description:
+					'Length of each transition. Never longer than half of either video next to it.',
 			},
 			{
 				displayName: 'Type',
@@ -170,7 +173,11 @@ export const concatenateDescription: INodeProperties[] = [
 				preSend: [
 					async function (this, requestOptions) {
 						const value = this.getNodeParameter('transition', {}) as IDataObject;
-						const join = transition(value.type ?? (Object.keys(value).length ? 'crossfade' : undefined), value.duration, value.color);
+						const join = transition(
+							value.type ?? (Object.keys(value).length ? 'crossfade' : undefined),
+							value.duration,
+							value.color,
+						);
 						if (join) bodyOf(requestOptions).transition = join;
 						return requestOptions;
 					},

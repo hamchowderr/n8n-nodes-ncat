@@ -51,7 +51,9 @@ export const splitDescription: INodeProperties[] = [
 				type: 'body',
 				preSend: [
 					async function (this, requestOptions) {
-						const splitData = this.getNodeParameter('splits') as { splitSegments?: Array<{ start: string; end: string }> };
+						const splitData = this.getNodeParameter('splits') as {
+							splitSegments?: Array<{ start: string; end: string }>;
+						};
 						if (splitData.splitSegments && splitData.splitSegments.length > 0) {
 							bodyOf(requestOptions).splits = splitData.splitSegments;
 						}
@@ -120,7 +122,10 @@ export const splitDescription: INodeProperties[] = [
 				type: 'body',
 				preSend: [
 					async function (this, requestOptions) {
-						const options = this.getNodeParameter('encodingOptions') as Record<string, string | number>;
+						const options = this.getNodeParameter('encodingOptions') as Record<
+							string,
+							string | number
+						>;
 						Object.assign(bodyOf(requestOptions), options);
 						return requestOptions;
 					},
