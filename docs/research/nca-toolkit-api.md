@@ -104,18 +104,18 @@ Source "fork" means the endpoint exists only in the fork. Coverage names the nod
 | POST | `/v1/toolkit/job/status` | upstream | `routes/v1/toolkit/job_status.py` | Status › Get Job |
 | POST | `/v1/toolkit/jobs/status` | upstream | `routes/v1/toolkit/jobs_status.py` | Status › Get Many Jobs |
 | GET | `/v1/toolkit/test` | upstream | `routes/v1/toolkit/test.py` | not in the node (a self-test that writes a file to storage) |
-| POST | `/v1/video/background` | fork | `routes/v1/video/background.py` | ⬜ ncat-an4 |
+| POST | `/v1/video/background` | fork | `routes/v1/video/background.py` | Video › Replace Background |
 | POST | `/v1/video/caption` | upstream | `routes/v1/video/caption_video.py` | Video › Caption |
 | POST | `/v1/video/concatenate` | upstream | `routes/v1/video/concatenate.py` | Video › Concatenate |
 | POST | `/v1/video/cut` | upstream | `routes/v1/video/cut.py` | Video › Cut |
-| POST | `/v1/video/cutout` | fork | `routes/v1/video/cutout.py` | ⬜ ncat-an4 |
+| POST | `/v1/video/cutout` | fork | `routes/v1/video/cutout.py` | Video › Cut Out Speaker |
 | POST | `/v1/video/motion` | fork | `routes/v1/video/motion.py` | ⬜ ncat-yn4 |
 | GET | `/v1/video/motion/catalog` | fork | `routes/v1/video/motion.py` | ⬜ ncat-yn4 |
-| POST | `/v1/video/reframe` | fork | `routes/v1/video/reframe.py` | ⬜ ncat-an4 |
+| POST | `/v1/video/reframe` | fork | `routes/v1/video/reframe.py` | Video › Reframe Video |
 | POST | `/v1/video/split` | upstream | `routes/v1/video/split.py` | Video › Split |
-| POST | `/v1/video/sync/check` | fork | `routes/v1/video/sync_check.py` | ⬜ ncat-an4 |
+| POST | `/v1/video/sync/check` | fork | `routes/v1/video/sync_check.py` | Video › Check Lip Sync |
 | POST | `/v1/video/thumbnail` | upstream | `routes/v1/video/thumbnail.py` | Video › Thumbnail |
-| POST | `/v1/video/thumbnail/frames` | fork | `routes/v1/video/thumbnail_frames.py` | ⬜ ncat-an4 |
+| POST | `/v1/video/thumbnail/frames` | fork | `routes/v1/video/thumbnail_frames.py` | Video › Pick Thumbnail Frames |
 | POST | `/v1/video/trim` | upstream | `routes/v1/video/trim.py` | Video › Trim |
 Fork changes to endpoints the node already covers (ncat-8xb):
 

@@ -222,7 +222,8 @@ export const thumbnailDescription: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				placeholder: 'e.g. EP 12',
-				description: 'Episode: the badge, such as EP 12. Up to 10 letters, numbers, spaces and the marks # . -.',
+				description:
+					'Episode: the badge, such as EP 12. Up to 10 letters, numbers, spaces and the marks # . -.',
 			},
 			{
 				displayName: 'Face Box (JSON)',
@@ -230,7 +231,7 @@ export const thumbnailDescription: INodeProperties[] = [
 				type: 'json',
 				default: '',
 				description:
-					'The face box from Video › Get Thumbnail Frames, such as {"x":0.4,"y":0.2,"width":0.2,"height":0.3}, to pick the person to cut out',
+					'The face box from Video › Pick Thumbnail Frames, such as {"x":0.4,"y":0.2,"width":0.2,"height":0.3}, to pick the person to cut out',
 			},
 			{
 				displayName: 'Font Weight',
