@@ -2,6 +2,12 @@
 
 All notable changes to this package are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.2.1] - 2026-12-05
+
+### Fixed
+
+- The node and credential icons are now the official NCA Toolkit logo, in place of a generic placeholder.
+
 ## [0.2.0] - 2026-12-05
 
 The node now follows [Chowderr's fork](https://github.com/hamchowderr/no-code-architects-toolkit) of the No-Code Architects Toolkit. Workflows made with 0.1.x keep working: they stay on node version 1, with the same parameters and output.
