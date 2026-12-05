@@ -57,6 +57,7 @@ Every route answers with the same envelope:
 - `/v1/BETA/media/download` keeps `BETA` in its path.
 - `docs/ffmpeg/ffmpeg_compose.md` calls `webhook_url` required, but the schema does not require it and the route runs synchronously without one (live, 2026-12-05).
 - A GET with `Content-Type: application/json` and no body is answered 400 by Flask before the route runs (live, `/v1/toolkit/health` and `/authenticate`, 2026-12-05). The node sets no default Content-Type; n8n adds it only when there is a JSON body.
+- Storage requests (`/v1/storage/*`) answer at once, outside the queue, and their schemas refuse `webhook_url` and `id`; the node hides those two fields for Storage and Get Health. A storage body with no fields (`{}`) is refused with 400 "Missing JSON in request" when n8n sends no body at all, so Get Many always sends at least `max_keys` (live, 2026-12-05).
 - `/v1/media/feedback` is a web page, not an API. Not in the node.
 - The toolkit on Chowderr's Coolify runs an image built from a fork commit (`ghcr.io/hamchowderr/no-code-architects-toolkit:sha-<commit>`), which can lag `main`. Check the tag before calling a behaviour verified.
 
@@ -87,17 +88,17 @@ Source "fork" means the endpoint exists only in the fork. Coverage names the nod
 | POST | `/v1/media/metadata` | upstream | `routes/v1/media/metadata.py` | Media › Get Metadata |
 | POST | `/v1/media/silence` | upstream | `routes/v1/media/silence.py` | Media › Detect Silence |
 | POST | `/v1/s3/upload` | upstream | `routes/v1/s3/upload.py` | S3 › Upload |
-| POST | `/v1/storage/info` | fork | `routes/v1/storage/storage.py` | ⬜ ncat-ha0 |
-| POST | `/v1/storage/sign` | fork | `routes/v1/storage/storage.py` | ⬜ ncat-ha0 |
-| POST | `/v1/storage/list` | fork | `routes/v1/storage/storage.py` | ⬜ ncat-ha0 |
-| POST | `/v1/storage/exists` | fork | `routes/v1/storage/storage.py` | ⬜ ncat-ha0 |
-| POST | `/v1/storage/copy` | fork | `routes/v1/storage/storage.py` | ⬜ ncat-ha0 |
-| POST | `/v1/storage/delete` | fork | `routes/v1/storage/storage.py` | ⬜ ncat-ha0 |
-| POST | `/v1/storage/folder` | fork | `routes/v1/storage/storage.py` | ⬜ ncat-ha0 |
-| POST | `/v1/storage/upload/start` | fork | `routes/v1/storage/storage.py` | ⬜ ncat-ha0 |
-| POST | `/v1/storage/upload/sign` | fork | `routes/v1/storage/storage.py` | ⬜ ncat-ha0 |
-| POST | `/v1/storage/upload/complete` | fork | `routes/v1/storage/storage.py` | ⬜ ncat-ha0 |
-| POST | `/v1/storage/upload/abort` | fork | `routes/v1/storage/storage.py` | ⬜ ncat-ha0 |
+| POST | `/v1/storage/info` | fork | `routes/v1/storage/storage.py` | Storage › Get Info |
+| POST | `/v1/storage/sign` | fork | `routes/v1/storage/storage.py` | Storage › Get Signed Link |
+| POST | `/v1/storage/list` | fork | `routes/v1/storage/storage.py` | Storage › Get Many |
+| POST | `/v1/storage/exists` | fork | `routes/v1/storage/storage.py` | Storage › Check Exists |
+| POST | `/v1/storage/copy` | fork | `routes/v1/storage/storage.py` | Storage › Copy |
+| POST | `/v1/storage/delete` | fork | `routes/v1/storage/storage.py` | Storage › Delete |
+| POST | `/v1/storage/folder` | fork | `routes/v1/storage/storage.py` | Storage › Create Folder |
+| POST | `/v1/storage/upload/start` | fork | `routes/v1/storage/storage.py` | Storage › Start Upload |
+| POST | `/v1/storage/upload/sign` | fork | `routes/v1/storage/storage.py` | Storage › Sign Upload Parts |
+| POST | `/v1/storage/upload/complete` | fork | `routes/v1/storage/storage.py` | Storage › Complete Upload |
+| POST | `/v1/storage/upload/abort` | fork | `routes/v1/storage/storage.py` | Storage › Abort Upload |
 | GET | `/v1/toolkit/authenticate` | upstream | `routes/v1/toolkit/authenticate.py` | credential test |
 | GET | `/v1/toolkit/health` | fork | `routes/v1/toolkit/health.py` | Status › Get Health |
 | POST | `/v1/toolkit/job/status` | upstream | `routes/v1/toolkit/job_status.py` | Status › Get Job |

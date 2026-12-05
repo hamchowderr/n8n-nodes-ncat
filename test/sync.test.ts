@@ -30,14 +30,21 @@ describe('fork changes to existing operations', () => {
 						transition_duration: 0.8,
 						transition_color: '#1F3A2E',
 					},
-					{ video_url: 'https://example.com/2.mp4', transition_type: 'whip', transition_color: '#FFFFFF' },
+					{
+						video_url: 'https://example.com/2.mp4',
+						transition_type: 'whip',
+						transition_color: '#FFFFFF',
+					},
 				],
 			},
 			transition: { duration: 0.5 },
 		});
 		expect(body).toEqual({
 			video_urls: [
-				{ video_url: 'https://example.com/1.mp4', transition: { type: 'dip', duration: 0.8, color: '#1F3A2E' } },
+				{
+					video_url: 'https://example.com/1.mp4',
+					transition: { type: 'dip', duration: 0.8, color: '#1F3A2E' },
+				},
 				{ video_url: 'https://example.com/2.mp4', transition: { type: 'whip' } },
 			],
 			transition: { type: 'crossfade', duration: 0.5 },

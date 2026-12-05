@@ -8,6 +8,7 @@ import { codeDescription } from './resources/code';
 import { ffmpegDescription } from './resources/ffmpeg';
 import { gcpDescription } from './resources/gcp';
 import { imageDescription } from './resources/image';
+import { storageDescription } from './resources/storage';
 import { webhookUrlField, customJobIdField } from './shared/descriptions';
 
 export class NcaToolkit implements INodeType {
@@ -80,6 +81,10 @@ export class NcaToolkit implements INodeType {
 						value: 'status',
 					},
 					{
+						name: 'Storage',
+						value: 'storage',
+					},
+					{
 						name: 'Video Processing',
 						value: 'video',
 					},
@@ -95,8 +100,16 @@ export class NcaToolkit implements INodeType {
 			...ffmpegDescription,
 			...gcpDescription,
 			...imageDescription,
-			webhookUrlField,
-			customJobIdField,
+			...storageDescription,
+			// Storage requests and Get Health answer at once and accept neither field.
+			{
+				...webhookUrlField,
+				displayOptions: { hide: { resource: ['storage'], operation: ['health'] } },
+			},
+			{
+				...customJobIdField,
+				displayOptions: { hide: { resource: ['storage'], operation: ['health'] } },
+			},
 		],
 	};
 }

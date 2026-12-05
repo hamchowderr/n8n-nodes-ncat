@@ -4,7 +4,6 @@ import { sendCollection, sendList } from '../../shared/send';
 
 const show = { resource: ['ffmpeg'], operation: ['compose'] };
 
-
 export const composeDescription: INodeProperties[] = [
 	{
 		displayName: 'Inputs',
@@ -37,7 +36,8 @@ export const composeDescription: INodeProperties[] = [
 						type: 'string',
 						default: '',
 						placeholder: 'e.g. -ss 10 -t 20',
-						description: 'Options placed before this input. Written as on the FFmpeg command line, e.g. -ss 10 -t 20. Reading or writing files on the server is refused.',
+						description:
+							'Options placed before this input. Written as on the FFmpeg command line, e.g. -ss 10 -t 20. Reading or writing files on the server is refused.',
 					},
 				],
 			},
@@ -77,7 +77,8 @@ export const composeDescription: INodeProperties[] = [
 						type: 'string',
 						default: '',
 						placeholder: 'e.g. -c:v libx264 -crf 23 -f mp4',
-						description: 'Options for this output file. Written as on the FFmpeg command line, e.g. -ss 10 -t 20. Reading or writing files on the server is refused.',
+						description:
+							'Options for this output file. Written as on the FFmpeg command line, e.g. -ss 10 -t 20. Reading or writing files on the server is refused.',
 					},
 				],
 			},
@@ -116,7 +117,8 @@ export const composeDescription: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				placeholder: 'e.g. -y',
-				description: 'Options placed before all inputs. Written as on the FFmpeg command line, e.g. -ss 10 -t 20. Reading or writing files on the server is refused.',
+				description:
+					'Options placed before all inputs. Written as on the FFmpeg command line, e.g. -ss 10 -t 20. Reading or writing files on the server is refused.',
 			},
 			{
 				displayName: 'Include Metadata',
