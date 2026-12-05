@@ -125,7 +125,9 @@ export const storageDescription: INodeProperties[] = [
 									'={{ !!($response.body.response && $response.body.response.next_token) }}',
 								request: {
 									// The whole body is replaced on each page, so keep the filters and add the token.
-									body: '={{ Object.assign({}, $request.body, $response.body && $response.body.response ? { next_token: $response.body.response.next_token } : {}) }}',
+									// n8n resolves this expression to an object before the request; its type only
+									// allows the object form.
+									body: '={{ Object.assign({}, $request.body, $response.body && $response.body.response ? { next_token: $response.body.response.next_token } : {}) }}' as unknown as IDataObject,
 								},
 							},
 						},
