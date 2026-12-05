@@ -7,6 +7,8 @@ import { metadataDescription } from './metadata';
 import { silenceDescription } from './silence';
 import { downloadDescription } from './download';
 import { generateAssDescription } from './generateAss';
+import { checkDescription } from './check';
+import { lookDescription } from './look';
 
 const showOnlyForMedia = {
 	resource: ['media'],
@@ -22,6 +24,19 @@ export const mediaDescription: INodeProperties[] = [
 			show: showOnlyForMedia,
 		},
 		options: [
+			{
+				name: 'Check Footage',
+				value: 'check',
+				action: 'Check footage before editing',
+				description:
+					'Measure a video or sound file: size, black or frozen stretches, loudness and clipping',
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/v1/media/check',
+					},
+				},
+			},
 			{
 				name: 'Convert Format',
 				value: 'convert',
@@ -96,6 +111,19 @@ export const mediaDescription: INodeProperties[] = [
 				},
 			},
 			{
+				name: 'Get CLIP Vectors',
+				value: 'look',
+				action: 'Get CLIP vectors for media',
+				description:
+					'Turn video frames, pictures and texts into CLIP vectors to find footage by what it shows',
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/v1/media/look',
+					},
+				},
+			},
+			{
 				name: 'Transcribe/Translate',
 				value: 'transcribe',
 				action: 'Transcribe or translate media',
@@ -114,6 +142,7 @@ export const mediaDescription: INodeProperties[] = [
 		...mediaUrlField,
 		displayOptions: {
 			show: showOnlyForMedia,
+			hide: { operation: ['look'] },
 		},
 		routing: {
 			send: {
@@ -129,4 +158,6 @@ export const mediaDescription: INodeProperties[] = [
 	...silenceDescription,
 	...downloadDescription,
 	...generateAssDescription,
+	...checkDescription,
+	...lookDescription,
 ];

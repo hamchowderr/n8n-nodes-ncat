@@ -5,8 +5,9 @@ export const webhookUrlField: INodeProperties = {
 	name: 'webhookUrl',
 	type: 'string',
 	default: '',
-	placeholder: 'https://your-n8n.com/webhook/abc123',
-	description: 'Optional URL to receive a webhook notification when processing is complete',
+	placeholder: 'e.g. https://your-n8n.com/webhook/abc123',
+	description:
+		'Link that receives the result when the job is done. Leave empty to wait for the result in this node; set it for long jobs, and this node then returns only the job ID.',
 	routing: {
 		send: {
 			type: 'body',
@@ -21,8 +22,8 @@ export const customJobIdField: INodeProperties = {
 	name: 'customJobId',
 	type: 'string',
 	default: '',
-	placeholder: 'request-123',
-	description: 'Optional custom identifier for tracking this request',
+	placeholder: 'e.g. request-123',
+	description: 'Your own ID for this job, sent back with the result',
 	routing: {
 		send: {
 			type: 'body',
@@ -38,7 +39,7 @@ export const mediaUrlField: INodeProperties = {
 	type: 'string',
 	default: '',
 	required: true,
-	placeholder: 'https://example.com/media.mp4',
+	placeholder: 'e.g. https://example.com/media.mp4',
 	description: 'URL of the media file to process',
 };
 
@@ -48,7 +49,7 @@ export const videoUrlField: INodeProperties = {
 	type: 'string',
 	default: '',
 	required: true,
-	placeholder: 'https://example.com/video.mp4',
+	placeholder: 'e.g. https://example.com/video.mp4',
 	description: 'URL of the video file to process',
 };
 
@@ -58,6 +59,6 @@ export const audioUrlField: INodeProperties = {
 	type: 'string',
 	default: '',
 	required: true,
-	placeholder: 'https://example.com/audio.mp3',
+	placeholder: 'e.g. https://example.com/audio.mp3',
 	description: 'URL of the audio file to process',
 };

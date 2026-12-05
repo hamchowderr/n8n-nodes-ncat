@@ -1,203 +1,237 @@
-# n8n-nodes-nca-toolkit
+<div align="center">
 
-This is an n8n community node that integrates with the [No Code Architects Toolkit API](https://github.com/stephengpope/no-code-architects-toolkit). It provides comprehensive media processing capabilities including video, audio, and image manipulation directly in your n8n workflows.
+# 🎬 n8n-nodes-ncat
 
-[n8n](https://n8n.io/) is a fair-code licensed workflow automation platform.
+### Edit video, audio and images from n8n workflows, on your own server.
 
-## Table of Contents
+**An n8n community node for the [No-Code Architects Toolkit](https://github.com/hamchowderr/no-code-architects-toolkit), a self-hosted media processing API.** Caption, trim, reframe and transcribe video, add motion graphics and sound effects, draw thumbnails and carousels, and keep the files in the toolkit's storage. Everything runs on a toolkit you host, with your own API key.
 
-- [Installation](#installation)
-- [Prerequisites](#prerequisites)
-- [Operations](#operations)
-- [Credentials](#credentials)
-- [Usage Examples](#usage-examples)
-- [Compatibility](#compatibility)
-- [Resources](#resources)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](#-license)
+[![npm](https://img.shields.io/npm/v/n8n-nodes-ncat)](https://www.npmjs.com/package/n8n-nodes-ncat)
+[![n8n community node](https://img.shields.io/badge/n8n-community%20node-EA4B71?logo=n8n&logoColor=white)](https://docs.n8n.io/integrations/community-nodes/)
+[![Works as an AI agent tool](https://img.shields.io/badge/AI%20agent-tool%20ready-111)](#-operations)
 
-## Installation
+</div>
 
-Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation.
+---
 
-### Community Nodes (Self-Hosted)
+[Installation](#-installation) ·
+[Operations](#-operations) ·
+[Credentials](#-credentials) ·
+[Compatibility](#-compatibility) ·
+[Usage](#-usage) ·
+[Resources](#-resources) ·
+[Version history](#-version-history)
 
-1. Go to **Settings** > **Community Nodes**
-2. Select **Install**
-3. Enter `n8n-nodes-ncat` in the **Enter npm package name** field
-4. Agree to the [risks](https://docs.n8n.io/integrations/community-nodes/risks/) of using community nodes
-5. Select **Install**
+[n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/sustainable-use-license/) workflow automation platform.
 
-After installing the node, you can use it like any other node in your workflows.
+---
 
-## Prerequisites
+## ⚡ What it does
 
-You need a running instance of the No Code Architects Toolkit API. The toolkit is a self-hosted media processing API that handles video, audio, and image operations.
+One node and one credential. **NCA Toolkit** sends a job to your toolkit and returns its result: links to the files it made, or what it measured. It covers 48 operations across video, audio, images, media, FFmpeg, Python, storage and job status.
 
-- **NCA Toolkit Repository**: https://github.com/stephengpope/no-code-architects-toolkit
-- **API Key**: Required for authentication
-- **Base URL**: The URL where your NCA Toolkit API is hosted
+Typical workflows:
 
-## Operations
+> _"Reframe each new podcast clip to 9:16, caption it and add a lower third."_ · _"Transcribe every upload and file the text."_ · _"Draw a branded YouTube thumbnail from the best frame of a video."_ · _"Turn a blog post into a LinkedIn carousel."_ · _"Give an AI agent the tools to cut and caption video."_
 
-### Media Operations
+The node can also be used as a tool by n8n AI agents.
 
-- **Transcribe**: Convert audio/video to text using Whisper AI
-- **Convert to MP3**: Convert any audio/video file to MP3 format
-- **Convert**: Convert media files between different formats
-- **Get Metadata**: Extract metadata from media files
-- **Detect Silence**: Detect silent segments in audio/video files
+---
 
-### Video Operations
+## 💬 What a workflow looks like
 
-- **Add Captions**: Add subtitles/captions to videos with extensive styling options
-- **Trim**: Trim videos by specifying start and end times
-- **Split**: Split a video into multiple segments
-- **Cut**: Remove specific segments from a video
-- **Concatenate**: Join multiple videos together
-- **Extract Thumbnail**: Extract a thumbnail image from a video at a specific time
+A wide interview clip becomes a captioned vertical short.
 
-### Audio Operations
+<details>
+<summary><b>"Make a vertical short from an interview clip"</b>, click to expand</summary>
 
-- **Concatenate**: Join multiple audio files together
+```
+┌───────────────────────┐   ┌──────────────────────────┐   ┌──────────────────────────┐   ┌──────────────────────────┐
+│ Trigger               │   │ NCA Toolkit              │   │ NCA Toolkit              │   │ NCA Toolkit              │
+│ new clip URL          │──▶│ Video › Reframe Video    │──▶│ Video › Caption Video    │──▶│ Video › Add Motion       │
+│                       │   │ 9:16, follow the speaker │   │ captions from speech     │   │ Graphics: lower third    │
+└───────────────────────┘   └──────────────────────────┘   └──────────────────────────┘   └──────────────────────────┘
+```
 
-### S3 Operations
+**Media › Check Footage** on the clip first, to catch bad footage before editing (real output, simplified):
 
-- **Upload**: Upload files to S3-compatible storage
+```json
+{
+  "duration": 5.759, "has_video": true, "has_audio": true,
+  "width": 1920, "height": 1080, "fps": 30, "rotation": 0,
+  "black": [], "frozen": [],
+  "loudness_lufs": -26.8, "peak_db": -0.974, "peak_count": 1
+}
+```
 
-### Status Operations
+**Video › Reframe Video** output (simplified):
 
-- **Get Job Status**: Check the status of an asynchronous processing job
-- **Get All Jobs Status**: Retrieve status of all jobs within a time range
+```json
+{
+  "file_url": "https://your-bucket/…_reframed.mp4",
+  "width": 1080, "height": 1920, "aspect": "9:16", "follow": "speaker",
+  "speakers": [{ "start": 0, "end": 60.28, "face": 2 }],
+  "path": [{ "time": 0, "x": 811 }]
+}
+```
 
-## Credentials
+The next node takes the file with `{{ $json.file_url }}` as its **Video URL**.
 
-To use this node, you need to configure the **NCA Toolkit API** credentials:
+</details>
 
-1. In n8n, go to **Credentials** > **New**
-2. Search for "NCA Toolkit API"
-3. Enter your credentials:
-   - **API Key**: Your NCA Toolkit API key
-   - **Base URL**: The base URL of your NCA Toolkit instance (e.g., `https://your-nca-toolkit.com`)
+> Illustrative. Links, sizes and timings depend on your video and your toolkit's storage.
 
-### Testing Credentials
+---
 
-The node includes a built-in credential test that verifies your API key and base URL by calling the `/v1/toolkit/authenticate` endpoint.
+## 🎯 Why this node?
 
-## Usage Examples
+- **🏠 Your server, your files.** The toolkit runs where you host it and writes to your own S3-compatible bucket or Google Cloud Storage. No media leaves for a third-party service.
+- **🧩 The whole fork.** Every route of the [fork](https://github.com/hamchowderr/no-code-architects-toolkit) has an operation: speaker-following reframe, motion graphics, background replacement, lip-sync checks, beat finding, CLIP vectors, branded thumbnails, carousels and storage.
+- **📐 Follows the API as documented.** Each operation sends exactly the fields the toolkit's schema lists, and leaves empty ones out, so requests are never refused for an unknown key. Nothing is worked around.
+- **⏱️ Wait or hand off.** Leave **Webhook URL** empty and the node waits for the result. Set it for long jobs: the toolkit calls your webhook when done, and the node returns the job ID straight away.
+- **🤖 Agent ready.** Results come back simplified, every field has a description a model can read, and complex inputs (slides, motion pieces) can be given as JSON. The toolkit's own error message is passed back, so an agent can fix its request.
+- **🔁 Safe upgrade from 0.1.x.** Workflows built on 0.1.8 keep their parameters and their output.
 
-### Example 1: Transcribe Audio File
+---
 
-This workflow transcribes an audio file to text:
+## 🧠 How it works
 
-1. Add the **NCA Toolkit** node
-2. Select **Resource**: Media Operation
-3. Select **Operation**: Transcribe
-4. **Media URL**: Enter the URL to your audio/video file
-5. **Model** (optional): Choose transcription model (default: base)
-6. Configure **Response Options**:
-   - Include Text
-   - Include SRT
-   - Word Timestamps
-7. Set **Webhook URL** to receive results asynchronously (optional)
+```
+          n8n workflow
+               │
+   ┌───────────┴──────────────┐
+   │ NCA Toolkit (action)     │  declarative node: one operation = one toolkit route
+   └───────────┬──────────────┘
+               │  X-API-Key header
+               ▼
+┌───────────────────────────────────────┐        ┌──────────────────────────┐
+│ https://your-toolkit/v1/...           │──────▶ │ your bucket (S3 or GCS)  │
+│ No-Code Architects Toolkit (Docker)   │        │ the files it makes       │
+└──────────────────┬────────────────────┘        └──────────────────────────┘
+                   │  with Webhook URL set: POSTs the result when the job is done
+                   ▼
+            n8n Webhook node
+```
 
-### Example 2: Add Captions to Video
+Without a webhook, a request runs while the node waits, and the answer is the toolkit's envelope (`code`, `job_id`, `response`, …). With **Simplify** on, the node returns `response`, the result itself. With a webhook, the toolkit answers 202 at once and sends the full envelope to your Webhook node later.
 
-This workflow adds styled captions to a video:
+---
 
-1. Add the **NCA Toolkit** node
-2. Select **Resource**: Video Processing
-3. Select **Operation**: Add Captions
-4. **Video URL**: Enter the URL to your video file
-5. **Captions**: Enter your caption text or SRT format
-6. Configure **Settings** (optional):
-   - Font Family: "Arial"
-   - Font Size: 24
-   - Word Color: #FFFFFF (white)
-   - Outline Color: #000000 (black)
-   - Position: Bottom Center
-   - Max Words Per Line: 8
+## 📦 Installation
 
-### Example 3: Video Processing Pipeline
+Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation. The package name is `n8n-nodes-ncat`.
 
-Create a multi-step video processing workflow:
+You also need a running toolkit. Deploy the [fork](https://github.com/hamchowderr/no-code-architects-toolkit) (Docker image `ghcr.io/hamchowderr/no-code-architects-toolkit`) with an `API_KEY` and storage settings, as its README describes. The upstream [No-Code Architects Toolkit](https://github.com/stephengpope/no-code-architects-toolkit) works for the operations it has.
 
-1. **Trim Video**
-   - Resource: Video Processing
-   - Operation: Trim
-   - Start: 0
-   - End: 30
+---
 
-2. **Add Captions**
-   - Resource: Video Processing
-   - Operation: Add Captions
-   - Use output from previous step
+## 🧰 Operations
 
-3. **Extract Thumbnail**
-   - Resource: Video Processing
-   - Operation: Extract Thumbnail
-   - Second: 5
+| Resource | Operations |
+|---|---|
+| Video Processing | Add Motion Graphics, Caption Video, Check Lip Sync, Concatenate Videos, Cut Out Speaker, Cut Video, Extract Thumbnail, Get Motion Catalog, Pick Thumbnail Frames, Reframe Video, Replace Background, Split Video, Trim Video |
+| Audio Processing | Align, Concatenate, Find Beats |
+| Media Operation | Check Footage, Convert Format, Convert to MP3, Detect Silence, Download, Extract Metadata, Generate ASS Subtitles, Get CLIP Vectors, Transcribe/Translate |
+| Image | Convert to Video, Create Carousel, Create Thumbnail, Get Carousel Catalog, Screenshot Webpage |
+| FFmpeg | Compose |
+| Code | Execute Python |
+| Storage | Abort Upload, Check Exists, Complete Upload, Copy, Create Folder, Delete, Get Info, Get Many, Get Signed Link, Sign Upload Parts, Start Upload |
+| S3 | Upload |
+| Google Cloud Storage | Upload |
+| Status | Get Health, Get Job Status, Get All Jobs Status |
 
-### Example 4: Batch Audio Conversion
+Some operations exist only in the fork; the route inventory in [`docs/research/nca-toolkit-api.md`](docs/research/nca-toolkit-api.md) marks which. The rest also work on the upstream toolkit.
 
-Convert multiple audio files to MP3:
+The node can be used as a tool by n8n AI agents. **Simplify** (on by default) keeps results small. Carousel slides and motion pieces can be passed as JSON, which is easier for a model than repeated fields.
 
-1. Add a trigger node to get file URLs
-2. Add **NCA Toolkit** node
-3. Select **Resource**: Media Operation
-4. Select **Operation**: Convert to MP3
-5. **Media URL**: `{{ $json.fileUrl }}`
-6. Configure **Conversion Options**:
-   - Audio Bitrate: 192k
-   - Audio Codec: libmp3lame
+---
 
-### Example 5: Asynchronous Processing with Webhooks
+<a id="credentials"></a>
 
-For long-running operations, use webhooks:
+## 🔐 Credentials
 
-1. Add a **Webhook** node to receive results
-2. Copy the webhook URL
-3. Add **NCA Toolkit** node
-4. Configure your operation (e.g., Transcribe)
-5. Set **Webhook URL** to your webhook URL
-6. Add **Custom Job ID** to track the job
-7. The API will POST results to your webhook when complete
+1. Find your toolkit's API key: the `API_KEY` environment variable you deployed it with.
+2. In n8n, create an **NCA Toolkit API** credential:
+   - **API Key**: the key from step 1. It is sent as the `X-API-Key` header.
+   - **Base URL**: your toolkit's address, such as `https://media.example.com`, with no path after it.
+3. Click **Test**. n8n calls `GET /v1/toolkit/authenticate`, which answers only when the key is right.
 
-### Example 6: Check Job Status
+---
 
-Monitor processing jobs:
+## ✅ Compatibility
 
-1. Add **NCA Toolkit** node
-2. Select **Resource**: Status
-3. Select **Operation**: Get Job Status
-4. **Job ID**: Enter the job ID from a previous operation
-5. The node returns current status: pending, processing, completed, or failed
+- Node versions: **1.1** (new nodes) and **1** (workflows made with 0.1.x). Both have every operation. They differ only in the default of **Simplify**: on in 1.1, off in 1, so 0.1.x workflows keep the full envelope they always got.
+- Built against the fork's API at commit `355eb88` (toolkit build 219), and tested live against it.
+- Tested on n8n 2.50.6.
 
-## Compatibility
+---
 
-- **Minimum n8n version**: 0.154.0
-- **Tested with n8n version**: 1.113.3
+## 📖 Usage
 
-## Resources
+- **Links in, links out.** Every input file is a link the toolkit can download. Results are links in your bucket, ready for the next node's URL field.
+- **Long jobs.** Reframing, motion graphics and transcription of long videos can take minutes. Set **Webhook URL** to an n8n Webhook node's production URL and continue the workflow from there. **Custom Job ID** comes back in the webhook, so you can match the result to the request.
+- **Speaker mask.** **Cut Out Speaker** returns a mask video. Pass it as **Mask URL** to **Replace Background** and **Add Motion Graphics** (behind-the-speaker pieces, outlines, speaker effects) so the toolkit doesn't cut the speaker out again each time.
+- **Thumbnails.** **Pick Thumbnail Frames** finds the best stills; pass one as **Frame URL**, and its `face` box as **Face Box**, to **Image › Create Thumbnail**.
+- **Storage Get Many** returns one item per file and folder, and pages through the bucket when **Return All** is on.
+- **Catalogs.** **Get Carousel Catalog** and **Get Motion Catalog** list what your toolkit can draw: layouts, piece types, designs and sounds.
 
-- [n8n community nodes documentation](https://docs.n8n.io/integrations/community-nodes/)
-- [NCA Toolkit API Documentation](https://github.com/stephengpope/no-code-architects-toolkit)
-- [Repository](https://github.com/hamchowderr/n8n-nodes-ncat)
+---
 
-## License
+## ❓ FAQ
 
-[MIT](LICENSE.md)
+- **Does it work with the upstream toolkit?** For the operations upstream has, yes. The fork-only operations need the fork.
+- **Why is the output smaller than in 0.1.8?** New nodes have **Simplify** on and return only the result. Turn it off for the full envelope (job ID, timings, build number). Nodes in 0.1.x workflows keep version 1, where it is off.
+- **A request answers 400 with "Additional properties are not allowed".** Your toolkit is older than the fork build this node follows and doesn't know a field. Update the toolkit.
+- **Do I need n8n Cloud?** No. It is a community node for self-hosted n8n. Verification for n8n Cloud is on the roadmap.
 
-## Support
+---
 
-For issues, questions, or contributions, please visit the [GitHub repository](https://github.com/hamchowderr/n8n-nodes-ncat/issues).
+## 🧭 Roadmap
 
-## Version History
+- Submit for n8n verification, so the node can be installed on n8n Cloud.
+- Follow new routes as the fork adds them (Nextcloud storage is next).
 
-### 0.1.0 (Initial Release)
+---
 
-- Media operations: transcribe, convert to MP3, convert, metadata, silence detection
-- Video operations: caption, trim, split, cut, concatenate, thumbnail extraction
-- Audio operations: concatenate
-- S3 operations: upload to S3-compatible storage
-- Status operations: job status checking, bulk status retrieval
-- Async/sync processing modes with webhook support
-- Comprehensive parameter validation and sensible defaults
+## 🤝 Contributing
+
+Development docs live in [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md) and `.claude/rules/`. The API contract is [`docs/research/nca-toolkit-api.md`](docs/research/nca-toolkit-api.md), with every route's schema in `docs/research/nca-toolkit-routes.json`. [`docs/n8n-node-checklist.md`](docs/n8n-node-checklist.md) tracks every n8n requirement.
+
+```bash
+npm install
+npm run dev     # n8n with this node loaded, at http://localhost:5678
+npm run lint
+npm run build
+npm test
+```
+
+Work is tracked with **bd (beads)**: `bd ready` to find work. One branch and one pull request per issue.
+
+---
+
+## 📚 Resources
+
+- [n8n community nodes documentation](https://docs.n8n.io/integrations/#community-nodes)
+- [The toolkit fork and its endpoint docs](https://github.com/hamchowderr/no-code-architects-toolkit/tree/main/docs)
+- [Upstream No-Code Architects Toolkit](https://github.com/stephengpope/no-code-architects-toolkit)
+
+---
+
+## 🕓 Version history
+
+See [CHANGELOG.md](CHANGELOG.md).
+
+---
+
+## 🙏 Acknowledgments
+
+- **[Stephen Pope](https://github.com/stephengpope)** and the No-Code Architects community, for the toolkit this node talks to.
+- **[n8n](https://n8n.io/)**, for the workflow platform and the `@n8n/node-cli` toolchain.
+- **[FFmpeg](https://ffmpeg.org/)**, which does most of the work underneath.
+
+---
+
+## 📜 License
+
+**MIT.** Copyright © 2026 Otaku Solutions.
