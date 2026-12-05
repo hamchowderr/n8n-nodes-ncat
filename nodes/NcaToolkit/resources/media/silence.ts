@@ -1,4 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
+import { bodyOf } from '../../shared/body';
 
 const showForSilence = {
 	operation: ['silence'],
@@ -74,7 +75,7 @@ export const silenceDescription: INodeProperties[] = [
 				preSend: [
 					async function (this, requestOptions) {
 						const options = this.getNodeParameter('detectionOptions') as Record<string, string | boolean>;
-						Object.assign(requestOptions.body, options);
+						Object.assign(bodyOf(requestOptions), options);
 						return requestOptions;
 					},
 				],

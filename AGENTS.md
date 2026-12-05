@@ -1,128 +1,104 @@
-# Agent Instructions
+# n8n community node
 
-This project uses **bd** (beads) for issue tracking. Run `bd prime` for full workflow context.
+## Overview
+This is a project containing code for an n8n community node. n8n is a workflow
+automation platform where users build workflows with nodes, which are the
+building block of a workflow. Nodes can perform a range of actions, such as
+starting a workflow (called a "trigger node"), fetching and sending data, or
+processing and manipulating it. Besides that there are credentials - entities
+that store sensitive information on how to connect to external services and
+APIs. A node can require some credentials to be used. Community nodes are a way
+for anyone to create such nodes and add them to be used in n8n. All community
+nodes are named in a format: `n8n-nodes-<n>` or `@org/n8n-nodes-<n>`.
+Community nodes can also be submitted for approval to be used on n8n Cloud
+version. In that case there are rules that the node needs to follow in order to
+be approved
 
-> **Architecture in one line:** Issues live in a local Dolt database
-> (`.beads/dolt/`); cross-machine sync uses `bd dolt push/pull` (a
-> git-compatible protocol), stored under `refs/dolt/data` on your git
-> remote — separate from `refs/heads/*` where your code lives.
-> `.beads/issues.jsonl` is a passive export, not the wire protocol.
->
-> See [sync-concepts](https://github.com/gastownhall/beads/blob/main/docs/core-concepts/sync-concepts.md)
-> for the one-screen overview and anti-patterns (don't treat JSONL as the
-> source of truth; don't `bd import` during normal operation; don't
-> reach for third-party Dolt hosting before trying the default).
+## Important notes
+- Follow the **rules and guidelines in this document and the linked docs
+  below** over any code examples.
+- All code blocks in these docs are **illustrative and incomplete**.
+  They **MUST NOT** be copied verbatim or assumed to be the final desired code.
+- Replace example names like `Example`, `Wordpress`, `wordpressApi`, etc.
+  with names that match the **actual service / node** you are building.
+- When in doubt, **generalize from the patterns**, don't replicate the exact
+  structure, fields, or values from the examples.
+- Produce the **full implementation** needed for the current project
+  (nodes, credentials, tests, etc.), not just fragments similar to examples.
+- If an example omits parts (e.g. types, operations, properties), **infer and
+  implement the missing parts** based on the real requirements / API docs.
+- Never output `Wordpress`-specific code unless the project is actually about
+  WordPress.
+- For action and trigger node categories in a codex file or inline codex,
+  follow `.agents/nodes.md` and check the supported community categories.
 
-## Quick Reference
-
-```bash
-bd ready              # Find available work
-bd show <id>          # View issue details
-bd update <id> --claim  # Claim work atomically
-bd close <id>         # Complete work
-bd dolt push          # Push beads data to remote
+## Project structure
+There are two main folders in this project:
+- `nodes` contains all of the nodes in a package (there can be more than 1).
+  The code for each node usually lives in its own folder
+- `credentials` contains all of the credentials in a package. Usually it's just
+  a single file for every credential
+So it looks something like this:
+.
+├── nodes/
+│   └── Example/
+│       ├── Example.node.ts
+│       └── ...
+├── credentials/
+│   └── Example.credentials.ts
+├── package.json
+└── ...
+It's important to note that `package.json` has a special field `n8n` that have
+information about nodes and credentials in a package:
+```json
+{
+  "name": "n8n-nodes-example",
+  "version": "1.0.0",
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+        "dist/credentials/Example.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Example/Example.node.js"
+    ]
+  }
+}
 ```
+`nodes` and `credentials` keys contain paths to transpiled JS files in a `dist`
+folder for the nodes and credentials respectively. If you add/remove/rename
+nodes and/or credentials, you need to make sure to update `n8n.nodes` and
+`n8n.credentials` keys in `package.json` accordingly. Initial files in the
+project _may_ contain example nodes and/or credentials that need to be
+**removed or renamed** once you start making an actual node.
 
-## Non-Interactive Shell Commands
+## Key guidelines
+- Use the `n8n-node` CLI tool **whenever possible** for building, dev mode,
+  linting, etc.
+- **Always** address any lint/typecheck errors/warnings, unless there is a
+  **very specific reason** to ignore/disable it
+- Make sure to use **proper types whenever possible**
+- If you are updating the npm package version, make sure to **update
+  CHANGELOG.md** in the root of the repository
+- Read `.agents/workflow.md` for more info
 
-**ALWAYS use non-interactive flags** with file operations to avoid hanging on confirmation prompts.
+## Context-specific docs
+Load these before working on the relevant area:
 
-Shell commands like `cp`, `mv`, and `rm` may be aliased to include `-i` (interactive) mode on some systems, causing the agent to hang indefinitely waiting for y/n input.
+| Working on...                        | Read first                                                          |
+|--------------------------------------|---------------------------------------------------------------------|
+| Any node file in `nodes/`            | `.agents/nodes.md` and `.agents/properties.md`                      |
+| A declarative-style node             | above + `.agents/nodes-declarative.md`                              |
+| A programmatic-style node            | above + `.agents/nodes-programmatic.md`                             |
+| Files in `credentials/`              | `.agents/credentials.md`                                            |
+| Adding a new version to a node       | `.agents/versioning.md`                                             |
+| Starting a new task or planning      | `.agents/workflow.md`                                               |
 
-**Use these forms instead:**
-```bash
-# Force overwrite without prompting
-cp -f source dest           # NOT: cp source dest
-mv -f source dest           # NOT: mv source dest
-rm -f file                  # NOT: rm file
-
-# For recursive operations
-rm -rf directory            # NOT: rm -r directory
-cp -rf source dest          # NOT: cp -r source dest
-```
-
-**Other commands that may prompt:**
-- `scp` - use `-o BatchMode=yes` for non-interactive
-- `ssh` - use `-o BatchMode=yes` to fail instead of prompting
-- `apt-get` - use `-y` flag
-- `brew` - use `HOMEBREW_NO_AUTO_UPDATE=1` env var
-
-<!-- BEGIN BEADS INTEGRATION v:1 profile:minimal hash:46cd31e7 -->
-## Beads Issue Tracker
-
-This project uses **bd (beads)** for issue tracking. Run `bd prime` to see full workflow context and commands.
-
-### Quick Reference
-
-```bash
-bd ready              # Find available work
-bd show <id>          # View issue details
-bd update <id> --claim  # Claim work
-bd close <id>         # Complete work
-```
-
-### Rules
-
-- Use `bd` for ALL task tracking — do NOT use TodoWrite, TaskCreate, or markdown TODO lists
-- Run `bd prime` for detailed command reference and session close protocol
-- Use `bd remember` for persistent knowledge — do NOT use MEMORY.md files
-
-**Architecture in one line:** issues live in a local Dolt DB; sync uses `refs/dolt/data` on your git remote; `.beads/issues.jsonl` is a passive export. See https://github.com/gastownhall/beads/blob/main/docs/core-concepts/sync-concepts.md for details and anti-patterns.
-
-## Agent Context Profiles
-
-The managed Beads block is task-tracking guidance, not permission to override repository, user, or orchestrator instructions.
-
-- **Conservative (default)**: Use `bd` for task tracking. Do not run git commits, git pushes, or Dolt remote sync unless explicitly asked. At handoff, report changed files, validation, and suggested next commands.
-- **Minimal**: Keep tool instruction files as pointers to `bd prime`; use the same conservative git policy unless active instructions say otherwise.
-- **Team-maintainer**: Only when the repository explicitly opts in, agents may close beads, run quality gates, commit, and push as part of session close. A current "do not commit" or "do not push" instruction still wins.
-
-## Session Completion
-
-This protocol applies when ending a Beads implementation workflow. It is subordinate to explicit user, repository, and orchestrator instructions.
-
-1. **File issues for remaining work** - Create beads for anything that needs follow-up
-2. **Run quality gates** (if code changed) - Tests, linters, builds
-3. **Update issue status** - Close finished work, update in-progress items
-4. **Handle git/sync by active profile**:
-   ```bash
-   # Conservative/minimal/default: report status and proposed commands; wait for approval.
-   git status
-
-   # Team-maintainer opt-in only, unless current instructions forbid it:
-   git pull --rebase
-   bd dolt push
-   git push
-   git status
-   ```
-5. **Hand off** - Summarize changes, validation, issue status, and any blocked sync/commit/push step
-
-**Critical rules:**
-- Explicit user or orchestrator instructions override this Beads block.
-- Do not commit or push without clear authority from the active profile or the current user request.
-- If a required sync or push is blocked, stop and report the exact command and error.
-<!-- END BEADS INTEGRATION -->
-
-<!-- BEGIN BEADS CODEX SETUP: generated by bd setup codex -->
-## Beads Issue Tracker
-
-Use Beads (`bd`) for durable task tracking in repositories that include it. Use the `beads` skill at `.agents/skills/beads/SKILL.md` (project install) or `~/.agents/skills/beads/SKILL.md` (global install) for Beads workflow guidance, then use the `bd` CLI for issue operations.
-
-### Quick Reference
-
-```bash
-bd ready                # Find available work
-bd show <id>            # View issue details
-bd update <id> --claim  # Claim work
-bd close <id>           # Complete work
-bd prime                # Refresh Beads context
-```
-
-### Rules
-
-- Use `bd` for all task tracking; do not create markdown TODO lists.
-- Run `bd prime` when Beads context is missing or stale. Codex 0.129.0+ can load Beads context automatically through native hooks; use `/hooks` to inspect or toggle them.
-- Keep persistent project memory in Beads via `bd remember`; do not create ad hoc memory files.
-
-**Architecture in one line:** issues live in a local Dolt DB; sync uses `refs/dolt/data` on your git remote; `.beads/issues.jsonl` is a passive export. See https://github.com/gastownhall/beads/blob/main/docs/core-concepts/sync-concepts.md for details and anti-patterns.
-<!-- END BEADS CODEX SETUP -->
+## Additional resources
+If you need any extra information, here are links to n8n's official docs
+regarding building community nodes:
+- https://docs.n8n.io/integrations/community-nodes/build-community-nodes/
+- https://docs.n8n.io/integrations/creating-nodes/overview/
+- https://docs.n8n.io/integrations/creating-nodes/build/reference/
+- https://docs.n8n.io/integrations/creating-nodes/build/reference/ux-guidelines/

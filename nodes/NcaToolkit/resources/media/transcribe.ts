@@ -1,4 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
+import { bodyOf } from '../../shared/body';
 
 const showForTranscribe = {
 	operation: ['transcribe'],
@@ -140,19 +141,19 @@ export const transcribeDescription: INodeProperties[] = [
 							max_words_per_line?: number;
 						};
 						if (outputOptions.include_srt !== undefined) {
-							requestOptions.body.include_srt = outputOptions.include_srt;
+							bodyOf(requestOptions).include_srt = outputOptions.include_srt;
 						}
 						if (outputOptions.include_text !== undefined) {
-							requestOptions.body.include_text = outputOptions.include_text;
+							bodyOf(requestOptions).include_text = outputOptions.include_text;
 						}
 						if (outputOptions.include_segments !== undefined) {
-							requestOptions.body.include_segments = outputOptions.include_segments;
+							bodyOf(requestOptions).include_segments = outputOptions.include_segments;
 						}
 						if (outputOptions.word_timestamps !== undefined) {
-							requestOptions.body.word_timestamps = outputOptions.word_timestamps;
+							bodyOf(requestOptions).word_timestamps = outputOptions.word_timestamps;
 						}
 						if (outputOptions.max_words_per_line !== undefined) {
-							requestOptions.body.max_words_per_line = outputOptions.max_words_per_line;
+							bodyOf(requestOptions).max_words_per_line = outputOptions.max_words_per_line;
 						}
 						return requestOptions;
 					},

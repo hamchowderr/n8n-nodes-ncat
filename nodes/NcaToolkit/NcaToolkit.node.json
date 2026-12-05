@@ -1,8 +1,8 @@
 {
-	"node": "NcaToolkit",
+	"node": "n8n-nodes-ncat.ncaToolkit",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
-	"categories": ["Media Transformation"],
+	"categories": ["Marketing & Content", "Utility"],
 	"resources": {
 		"credentialDocumentation": [
 			{
@@ -16,9 +16,9 @@
 		],
 		"apiDocumentation": [
 			{
-				"url": "https://github.com/stephengpope/no-code-architects-toolkit"
+				"url": "https://github.com/hamchowderr/no-code-architects-toolkit/tree/main/docs"
 			}
 		]
 	},
-	"alias": ["Media", "Video", "Audio", "Transcription", "Captions"]
+	"alias": ["Media", "Video", "Audio", "Transcription", "Captions", "FFmpeg", "No-Code Architects"]
 }

@@ -36,7 +36,6 @@ export class NcaToolkit implements INodeType {
 			headers: {
 				Accept: 'application/json',
 				'Content-Type': 'application/json',
-				'x-api-key': '={{$credentials.apiKey}}',
 			},
 		},
 		properties: [

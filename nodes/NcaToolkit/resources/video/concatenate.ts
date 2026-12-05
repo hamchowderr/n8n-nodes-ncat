@@ -1,4 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
+import { bodyOf } from '../../shared/body';
 
 const showForConcatenate = {
 	operation: ['concatenate'],
@@ -44,7 +45,7 @@ export const concatenateDescription: INodeProperties[] = [
 					async function (this, requestOptions) {
 						const videoData = this.getNodeParameter('videoUrls') as { videos?: Array<{ video_url: string }> };
 						if (videoData.videos && videoData.videos.length > 0) {
-							requestOptions.body.video_urls = videoData.videos;
+							bodyOf(requestOptions).video_urls = videoData.videos;
 						}
 						return requestOptions;
 					},

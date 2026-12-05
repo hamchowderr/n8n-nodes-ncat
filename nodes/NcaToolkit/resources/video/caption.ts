@@ -1,4 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
+import { bodyOf } from '../../shared/body';
 
 const showForCaption = {
 	operation: ['caption'],
@@ -270,7 +271,7 @@ export const captionDescription: INodeProperties[] = [
 					async function (this, requestOptions) {
 						const replaceData = this.getNodeParameter('replace') as { replacements?: Array<{ find: string; replace: string }> };
 						if (replaceData.replacements && replaceData.replacements.length > 0) {
-							requestOptions.body.replace = replaceData.replacements;
+							bodyOf(requestOptions).replace = replaceData.replacements;
 						}
 						return requestOptions;
 					},
@@ -322,7 +323,7 @@ export const captionDescription: INodeProperties[] = [
 					async function (this, requestOptions) {
 						const rangeData = this.getNodeParameter('excludeTimeRanges') as { ranges?: Array<{ start: string; end: string }> };
 						if (rangeData.ranges && rangeData.ranges.length > 0) {
-							requestOptions.body.exclude_time_ranges = rangeData.ranges;
+							bodyOf(requestOptions).exclude_time_ranges = rangeData.ranges;
 						}
 						return requestOptions;
 					},

@@ -1,4 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
+import { bodyOf } from '../../shared/body';
 
 const showForTrim = {
 	operation: ['trim'],
@@ -102,7 +103,7 @@ export const trimDescription: INodeProperties[] = [
 				preSend: [
 					async function (this, requestOptions) {
 						const options = this.getNodeParameter('encodingOptions') as Record<string, string | number>;
-						Object.assign(requestOptions.body, options);
+						Object.assign(bodyOf(requestOptions), options);
 						return requestOptions;
 					},
 				],

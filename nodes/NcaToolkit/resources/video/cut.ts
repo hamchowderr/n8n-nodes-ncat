@@ -1,4 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
+import { bodyOf } from '../../shared/body';
 
 const showForCut = {
 	operation: ['cut'],
@@ -53,7 +54,7 @@ export const cutDescription: INodeProperties[] = [
 					async function (this, requestOptions) {
 						const cutData = this.getNodeParameter('cuts') as { cutSegments?: Array<{ start: string; end: string }> };
 						if (cutData.cutSegments && cutData.cutSegments.length > 0) {
-							requestOptions.body.cuts = cutData.cutSegments;
+							bodyOf(requestOptions).cuts = cutData.cutSegments;
 						}
 						return requestOptions;
 					},
@@ -121,7 +122,7 @@ export const cutDescription: INodeProperties[] = [
 				preSend: [
 					async function (this, requestOptions) {
 						const options = this.getNodeParameter('encodingOptions') as Record<string, string | number>;
-						Object.assign(requestOptions.body, options);
+						Object.assign(bodyOf(requestOptions), options);
 						return requestOptions;
 					},
 				],
