@@ -6,6 +6,7 @@ import { splitDescription } from './split';
 import { cutDescription } from './cut';
 import { concatenateDescription } from './concatenate';
 import { thumbnailDescription } from './thumbnail';
+import { motionDescription } from './motion';
 import {
 	backgroundDescription,
 	reframeDescription,
@@ -30,6 +31,7 @@ const showVideoUrlForOps = {
 		'reframe',
 		'syncCheck',
 		'thumbnailFrames',
+		'motion',
 	],
 };
 
@@ -43,6 +45,19 @@ export const videoDescription: INodeProperties[] = [
 			show: showOnlyForVideo,
 		},
 		options: [
+			{
+				name: 'Add Motion Graphics',
+				value: 'motion',
+				action: 'Add motion graphics to a video',
+				description:
+					'Lay lower thirds, titles, stat cards and other motion pieces, plus sound effects, over a video',
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/v1/video/motion',
+					},
+				},
+			},
 			{
 				name: 'Caption Video',
 				value: 'caption',
@@ -113,6 +128,18 @@ export const videoDescription: INodeProperties[] = [
 					request: {
 						method: 'POST',
 						url: '/v1/video/thumbnail',
+					},
+				},
+			},
+			{
+				name: 'Get Motion Catalog',
+				value: 'motionCatalog',
+				action: 'Get the motion catalog',
+				description: 'List the motion piece types, looks and sounds this toolkit has',
+				routing: {
+					request: {
+						method: 'GET',
+						url: '/v1/video/motion/catalog',
 					},
 				},
 			},
@@ -201,4 +228,5 @@ export const videoDescription: INodeProperties[] = [
 	...reframeDescription,
 	...syncCheckDescription,
 	...thumbnailFramesDescription,
+	...motionDescription,
 ];

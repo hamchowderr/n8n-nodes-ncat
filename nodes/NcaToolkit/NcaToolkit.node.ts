@@ -105,13 +105,19 @@ export class NcaToolkit implements INodeType {
 			{
 				...webhookUrlField,
 				displayOptions: {
-					hide: { resource: ['storage'], operation: ['health', 'carouselCatalog'] },
+					hide: {
+						resource: ['storage'],
+						operation: ['health', 'carouselCatalog', 'motionCatalog'],
+					},
 				},
 			},
 			{
 				...customJobIdField,
 				displayOptions: {
-					hide: { resource: ['storage'], operation: ['health', 'carouselCatalog'] },
+					hide: {
+						resource: ['storage'],
+						operation: ['health', 'carouselCatalog', 'motionCatalog'],
+					},
 				},
 			},
 		],
