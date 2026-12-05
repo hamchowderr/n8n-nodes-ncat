@@ -10,6 +10,7 @@ import { gcpDescription } from './resources/gcp';
 import { imageDescription } from './resources/image';
 import { storageDescription } from './resources/storage';
 import { webhookUrlField, customJobIdField } from './shared/descriptions';
+import { simplifyFields } from './shared/output';
 
 export class NcaToolkit implements INodeType {
 	description: INodeTypeDescription = {
@@ -20,9 +21,11 @@ export class NcaToolkit implements INodeType {
 			dark: 'file:../../icons/nca-toolkit.dark.svg',
 		},
 		group: ['transform'],
-		version: 1,
+		version: [1, 1.1],
+		defaultVersion: 1.1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
-		description: 'Process media files using the No Code Architects Toolkit API',
+		description:
+			'Edit, caption, transcribe and convert video, audio and images, and manage files, with the No-Code Architects Toolkit',
 		defaults: {
 			name: 'NCA Toolkit',
 		},
@@ -120,6 +123,7 @@ export class NcaToolkit implements INodeType {
 					},
 				},
 			},
+			...simplifyFields,
 		],
 	};
 }
