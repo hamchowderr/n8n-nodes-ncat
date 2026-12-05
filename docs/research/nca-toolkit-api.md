@@ -73,11 +73,11 @@ Source "fork" means the endpoint exists only in the fork. Coverage names the nod
 | POST | `/v1/code/execute/python` | upstream | `routes/v1/code/execute/execute_python.py` | Code › Execute Python |
 | POST | `/v1/ffmpeg/compose` | upstream | `routes/v1/ffmpeg/ffmpeg_compose.py` | FFmpeg › Compose |
 | POST | `/v1/gcp/upload` | upstream | `routes/v1/gcp/upload.py` | Google Cloud Storage › Upload |
-| POST | `/v1/image/carousel` | fork | `routes/v1/image/carousel.py` | ⬜ ncat-gau |
-| GET | `/v1/image/carousel/catalog` | fork | `routes/v1/image/carousel.py` | ⬜ ncat-gau |
+| POST | `/v1/image/carousel` | fork | `routes/v1/image/carousel.py` | Image › Create Carousel |
+| GET | `/v1/image/carousel/catalog` | fork | `routes/v1/image/carousel.py` | Image › Get Carousel Catalog |
 | POST | `/v1/image/transform/video` | upstream | `routes/v1/image/convert/image_to_video.py` | Image › Convert to Video (`/v1/image/convert/video`) |
 | POST | `/v1/image/screenshot/webpage` | upstream | `routes/v1/image/screenshot_webpage.py` | Image › Screenshot Webpage |
-| POST | `/v1/image/thumbnail` | fork | `routes/v1/image/thumbnail.py` | ⬜ ncat-gau |
+| POST | `/v1/image/thumbnail` | fork | `routes/v1/image/thumbnail.py` | Image › Create Thumbnail |
 | POST | `/v1/media/check` | fork | `routes/v1/media/check.py` | Media › Check Footage |
 | POST | `/v1/media/convert` | upstream | `routes/v1/media/convert/media_convert.py` | Media › Convert |
 | POST | `/v1/media/transform/mp3` | upstream | `routes/v1/media/convert/media_to_mp3.py` | Media › Convert to MP3 (`/v1/media/convert/mp3`) |
@@ -104,18 +104,18 @@ Source "fork" means the endpoint exists only in the fork. Coverage names the nod
 | POST | `/v1/toolkit/job/status` | upstream | `routes/v1/toolkit/job_status.py` | Status › Get Job |
 | POST | `/v1/toolkit/jobs/status` | upstream | `routes/v1/toolkit/jobs_status.py` | Status › Get Many Jobs |
 | GET | `/v1/toolkit/test` | upstream | `routes/v1/toolkit/test.py` | not in the node (a self-test that writes a file to storage) |
-| POST | `/v1/video/background` | fork | `routes/v1/video/background.py` | ⬜ ncat-an4 |
+| POST | `/v1/video/background` | fork | `routes/v1/video/background.py` | Video › Replace Background |
 | POST | `/v1/video/caption` | upstream | `routes/v1/video/caption_video.py` | Video › Caption |
 | POST | `/v1/video/concatenate` | upstream | `routes/v1/video/concatenate.py` | Video › Concatenate |
 | POST | `/v1/video/cut` | upstream | `routes/v1/video/cut.py` | Video › Cut |
-| POST | `/v1/video/cutout` | fork | `routes/v1/video/cutout.py` | ⬜ ncat-an4 |
-| POST | `/v1/video/motion` | fork | `routes/v1/video/motion.py` | ⬜ ncat-yn4 |
-| GET | `/v1/video/motion/catalog` | fork | `routes/v1/video/motion.py` | ⬜ ncat-yn4 |
-| POST | `/v1/video/reframe` | fork | `routes/v1/video/reframe.py` | ⬜ ncat-an4 |
+| POST | `/v1/video/cutout` | fork | `routes/v1/video/cutout.py` | Video › Cut Out Speaker |
+| POST | `/v1/video/motion` | fork | `routes/v1/video/motion.py` | Video › Add Motion Graphics |
+| GET | `/v1/video/motion/catalog` | fork | `routes/v1/video/motion.py` | Video › Get Motion Catalog |
+| POST | `/v1/video/reframe` | fork | `routes/v1/video/reframe.py` | Video › Reframe Video |
 | POST | `/v1/video/split` | upstream | `routes/v1/video/split.py` | Video › Split |
-| POST | `/v1/video/sync/check` | fork | `routes/v1/video/sync_check.py` | ⬜ ncat-an4 |
+| POST | `/v1/video/sync/check` | fork | `routes/v1/video/sync_check.py` | Video › Check Lip Sync |
 | POST | `/v1/video/thumbnail` | upstream | `routes/v1/video/thumbnail.py` | Video › Thumbnail |
-| POST | `/v1/video/thumbnail/frames` | fork | `routes/v1/video/thumbnail_frames.py` | ⬜ ncat-an4 |
+| POST | `/v1/video/thumbnail/frames` | fork | `routes/v1/video/thumbnail_frames.py` | Video › Pick Thumbnail Frames |
 | POST | `/v1/video/trim` | upstream | `routes/v1/video/trim.py` | Video › Trim |
 Fork changes to endpoints the node already covers (ncat-8xb):
 

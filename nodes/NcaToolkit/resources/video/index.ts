@@ -6,6 +6,13 @@ import { splitDescription } from './split';
 import { cutDescription } from './cut';
 import { concatenateDescription } from './concatenate';
 import { thumbnailDescription } from './thumbnail';
+import { motionDescription } from './motion';
+import {
+	backgroundDescription,
+	reframeDescription,
+	syncCheckDescription,
+	thumbnailFramesDescription,
+} from './fork';
 
 const showOnlyForVideo = {
 	resource: ['video'],
@@ -13,7 +20,19 @@ const showOnlyForVideo = {
 
 const showVideoUrlForOps = {
 	resource: ['video'],
-	operation: ['caption', 'trim', 'split', 'cut', 'thumbnail'],
+	operation: [
+		'caption',
+		'trim',
+		'split',
+		'cut',
+		'thumbnail',
+		'background',
+		'cutout',
+		'reframe',
+		'syncCheck',
+		'thumbnailFrames',
+		'motion',
+	],
 };
 
 export const videoDescription: INodeProperties[] = [
@@ -27,6 +46,19 @@ export const videoDescription: INodeProperties[] = [
 		},
 		options: [
 			{
+				name: 'Add Motion Graphics',
+				value: 'motion',
+				action: 'Add motion graphics to a video',
+				description:
+					'Lay lower thirds, titles, stat cards and other motion pieces, plus sound effects, over a video',
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/v1/video/motion',
+					},
+				},
+			},
+			{
 				name: 'Caption Video',
 				value: 'caption',
 				action: 'Add captions to video',
@@ -39,6 +71,18 @@ export const videoDescription: INodeProperties[] = [
 				},
 			},
 			{
+				name: 'Check Lip Sync',
+				value: 'syncCheck',
+				action: 'Check lip sync of an edit',
+				description: 'Check, join by join, whether the voice of an edited video stayed on the lips',
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/v1/video/sync/check',
+					},
+				},
+			},
+			{
 				name: 'Concatenate Videos',
 				value: 'concatenate',
 				action: 'Concatenate videos',
@@ -47,6 +91,19 @@ export const videoDescription: INodeProperties[] = [
 					request: {
 						method: 'POST',
 						url: '/v1/video/concatenate',
+					},
+				},
+			},
+			{
+				name: 'Cut Out Speaker',
+				value: 'cutout',
+				action: 'Cut out the speaker',
+				description:
+					'Find the person in every frame and return their mask video, with no green screen',
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/v1/video/cutout',
 					},
 				},
 			},
@@ -71,6 +128,54 @@ export const videoDescription: INodeProperties[] = [
 					request: {
 						method: 'POST',
 						url: '/v1/video/thumbnail',
+					},
+				},
+			},
+			{
+				name: 'Get Motion Catalog',
+				value: 'motionCatalog',
+				action: 'Get the motion catalog',
+				description: 'List the motion piece types, looks and sounds this toolkit has',
+				routing: {
+					request: {
+						method: 'GET',
+						url: '/v1/video/motion/catalog',
+					},
+				},
+			},
+			{
+				name: 'Pick Thumbnail Frames',
+				value: 'thumbnailFrames',
+				action: 'Pick thumbnail frames',
+				description: 'Find the frames of a video that make the best thumbnails',
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/v1/video/thumbnail/frames',
+					},
+				},
+			},
+			{
+				name: 'Reframe Video',
+				value: 'reframe',
+				action: 'Reframe a video',
+				description: 'Turn a wide video tall, square or 4:5, following whoever is talking',
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/v1/video/reframe',
+					},
+				},
+			},
+			{
+				name: 'Replace Background',
+				value: 'background',
+				action: 'Replace the background of a video',
+				description: 'Put a new background behind the speaker: blur, a color, a picture or a video',
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/v1/video/background',
 					},
 				},
 			},
@@ -119,4 +224,9 @@ export const videoDescription: INodeProperties[] = [
 	...cutDescription,
 	...concatenateDescription,
 	...thumbnailDescription,
+	...backgroundDescription,
+	...reframeDescription,
+	...syncCheckDescription,
+	...thumbnailFramesDescription,
+	...motionDescription,
 ];
