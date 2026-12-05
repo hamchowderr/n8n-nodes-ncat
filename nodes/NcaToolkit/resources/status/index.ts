@@ -17,6 +17,18 @@ export const statusDescription: INodeProperties[] = [
 		},
 		options: [
 			{
+				name: 'Get Health',
+				value: 'health',
+				action: 'Get toolkit health',
+				description: 'See how busy the toolkit server is: CPU, memory, disk, queue and job counts',
+				routing: {
+					request: {
+						method: 'GET',
+						url: '/v1/toolkit/health',
+					},
+				},
+			},
+			{
 				name: 'Get Job Status',
 				value: 'jobStatus',
 				action: 'Get job status',

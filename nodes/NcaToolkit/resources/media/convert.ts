@@ -84,7 +84,10 @@ export const convertDescription: INodeProperties[] = [
 				type: 'body',
 				preSend: [
 					async function (this, requestOptions) {
-						const options = this.getNodeParameter('conversionOptions') as Record<string, string | number>;
+						const options = this.getNodeParameter('conversionOptions') as Record<
+							string,
+							string | number
+						>;
 						Object.assign(bodyOf(requestOptions), options);
 						return requestOptions;
 					},
