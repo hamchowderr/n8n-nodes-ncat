@@ -34,7 +34,8 @@ export const uploadDescription: INodeProperties[] = [
 		},
 		default: '',
 		placeholder: 'custom-name.mp4',
-		description: 'Custom filename to use for the uploaded file. If not provided, the original filename will be used.',
+		description:
+			'Custom filename to use for the uploaded file. If not provided, the original filename will be used.',
 		routing: {
 			send: {
 				type: 'body',
@@ -68,7 +69,8 @@ export const uploadDescription: INodeProperties[] = [
 		},
 		default: {},
 		placeholder: 'Add Header',
-		description: 'Headers the toolkit sends when it downloads the file, for example to sign in to a private source',
+		description:
+			'Headers the toolkit sends when it downloads the file, for example to sign in to a private source',
 		typeOptions: {
 			multipleValues: true,
 		},

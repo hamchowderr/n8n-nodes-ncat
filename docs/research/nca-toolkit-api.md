@@ -55,6 +55,8 @@ Every route answers with the same envelope:
 - Aliases: `/v1/media/transform/mp3` = `/v1/media/convert/mp3`; `/v1/image/transform/video` = `/v1/image/convert/video`. The node uses the `convert` paths (what 0.1.8 used, and what the docs show).
 - `docs/media/cut.md` in the fork documents `/v1/media/cut`, but no route serves it (2026-12-05). Not in the node.
 - `/v1/BETA/media/download` keeps `BETA` in its path.
+- `docs/ffmpeg/ffmpeg_compose.md` calls `webhook_url` required, but the schema does not require it and the route runs synchronously without one (live, 2026-12-05).
+- A GET with `Content-Type: application/json` and no body is answered 400 by Flask before the route runs (live, `/v1/toolkit/health` and `/authenticate`, 2026-12-05). The node sets no default Content-Type; n8n adds it only when there is a JSON body.
 - `/v1/media/feedback` is a web page, not an API. Not in the node.
 - The toolkit on Chowderr's Coolify runs an image built from a fork commit (`ghcr.io/hamchowderr/no-code-architects-toolkit:sha-<commit>`), which can lag `main`. Check the tag before calling a behaviour verified.
 
@@ -67,19 +69,19 @@ Source "fork" means the endpoint exists only in the fork. Coverage names the nod
 | POST | `/v1/audio/align` | fork | `routes/v1/audio/align.py` | ⬜ ncat-shy |
 | POST | `/v1/audio/beats` | fork | `routes/v1/audio/beats.py` | ⬜ ncat-shy |
 | POST | `/v1/audio/concatenate` | upstream | `routes/v1/audio/concatenate.py` | Audio › Concatenate |
-| POST | `/v1/code/execute/python` | upstream | `routes/v1/code/execute/execute_python.py` | ⬜ ncat-2fz |
-| POST | `/v1/ffmpeg/compose` | upstream | `routes/v1/ffmpeg/ffmpeg_compose.py` | ⬜ ncat-2fz |
-| POST | `/v1/gcp/upload` | upstream | `routes/v1/gcp/upload.py` | ⬜ ncat-2fz |
+| POST | `/v1/code/execute/python` | upstream | `routes/v1/code/execute/execute_python.py` | Code › Execute Python |
+| POST | `/v1/ffmpeg/compose` | upstream | `routes/v1/ffmpeg/ffmpeg_compose.py` | FFmpeg › Compose |
+| POST | `/v1/gcp/upload` | upstream | `routes/v1/gcp/upload.py` | Google Cloud Storage › Upload |
 | POST | `/v1/image/carousel` | fork | `routes/v1/image/carousel.py` | ⬜ ncat-gau |
 | GET | `/v1/image/carousel/catalog` | fork | `routes/v1/image/carousel.py` | ⬜ ncat-gau |
-| POST | `/v1/image/transform/video` | upstream | `routes/v1/image/convert/image_to_video.py` | ⬜ ncat-2fz |
-| POST | `/v1/image/screenshot/webpage` | upstream | `routes/v1/image/screenshot_webpage.py` | ⬜ ncat-2fz |
+| POST | `/v1/image/transform/video` | upstream | `routes/v1/image/convert/image_to_video.py` | Image › Convert to Video (`/v1/image/convert/video`) |
+| POST | `/v1/image/screenshot/webpage` | upstream | `routes/v1/image/screenshot_webpage.py` | Image › Screenshot Webpage |
 | POST | `/v1/image/thumbnail` | fork | `routes/v1/image/thumbnail.py` | ⬜ ncat-gau |
 | POST | `/v1/media/check` | fork | `routes/v1/media/check.py` | ⬜ ncat-shy |
 | POST | `/v1/media/convert` | upstream | `routes/v1/media/convert/media_convert.py` | Media › Convert |
 | POST | `/v1/media/transform/mp3` | upstream | `routes/v1/media/convert/media_to_mp3.py` | Media › Convert to MP3 (`/v1/media/convert/mp3`) |
-| POST | `/v1/BETA/media/download` | upstream | `routes/v1/media/download.py` | ⬜ ncat-2fz |
-| POST | `/v1/media/generate/ass` | upstream | `routes/v1/media/generate_ass.py` | ⬜ ncat-2fz |
+| POST | `/v1/BETA/media/download` | upstream | `routes/v1/media/download.py` | Media › Download |
+| POST | `/v1/media/generate/ass` | upstream | `routes/v1/media/generate_ass.py` | Media › Generate ASS Subtitles |
 | POST | `/v1/media/look` | fork | `routes/v1/media/look.py` | ⬜ ncat-shy |
 | POST | `/v1/media/transcribe` | upstream | `routes/v1/media/media_transcribe.py` | Media › Transcribe |
 | POST | `/v1/media/metadata` | upstream | `routes/v1/media/metadata.py` | Media › Get Metadata |
@@ -97,10 +99,10 @@ Source "fork" means the endpoint exists only in the fork. Coverage names the nod
 | POST | `/v1/storage/upload/complete` | fork | `routes/v1/storage/storage.py` | ⬜ ncat-ha0 |
 | POST | `/v1/storage/upload/abort` | fork | `routes/v1/storage/storage.py` | ⬜ ncat-ha0 |
 | GET | `/v1/toolkit/authenticate` | upstream | `routes/v1/toolkit/authenticate.py` | credential test |
-| GET | `/v1/toolkit/health` | fork | `routes/v1/toolkit/health.py` | ⬜ ncat-2fz |
+| GET | `/v1/toolkit/health` | fork | `routes/v1/toolkit/health.py` | Status › Get Health |
 | POST | `/v1/toolkit/job/status` | upstream | `routes/v1/toolkit/job_status.py` | Status › Get Job |
 | POST | `/v1/toolkit/jobs/status` | upstream | `routes/v1/toolkit/jobs_status.py` | Status › Get Many Jobs |
-| GET | `/v1/toolkit/test` | upstream | `routes/v1/toolkit/test.py` | ⬜ ncat-2fz |
+| GET | `/v1/toolkit/test` | upstream | `routes/v1/toolkit/test.py` | not in the node (a self-test that writes a file to storage) |
 | POST | `/v1/video/background` | fork | `routes/v1/video/background.py` | ⬜ ncat-an4 |
 | POST | `/v1/video/caption` | upstream | `routes/v1/video/caption_video.py` | Video › Caption |
 | POST | `/v1/video/concatenate` | upstream | `routes/v1/video/concatenate.py` | Video › Concatenate |

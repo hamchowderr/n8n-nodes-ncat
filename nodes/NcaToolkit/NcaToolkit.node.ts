@@ -1,20 +1,23 @@
-import {
-	NodeConnectionTypes,
-	type INodeType,
-	type INodeTypeDescription,
-} from 'n8n-workflow';
+import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from 'n8n-workflow';
 import { mediaDescription } from './resources/media';
 import { videoDescription } from './resources/video';
 import { audioDescription } from './resources/audio';
 import { s3Description } from './resources/s3';
 import { statusDescription } from './resources/status';
+import { codeDescription } from './resources/code';
+import { ffmpegDescription } from './resources/ffmpeg';
+import { gcpDescription } from './resources/gcp';
+import { imageDescription } from './resources/image';
 import { webhookUrlField, customJobIdField } from './shared/descriptions';
 
 export class NcaToolkit implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'NCA Toolkit',
 		name: 'ncaToolkit',
-		icon: { light: 'file:../../icons/nca-toolkit.svg', dark: 'file:../../icons/nca-toolkit.dark.svg' },
+		icon: {
+			light: 'file:../../icons/nca-toolkit.svg',
+			dark: 'file:../../icons/nca-toolkit.dark.svg',
+		},
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
@@ -35,7 +38,6 @@ export class NcaToolkit implements INodeType {
 			baseURL: '={{$credentials.baseUrl}}',
 			headers: {
 				Accept: 'application/json',
-				'Content-Type': 'application/json',
 			},
 		},
 		properties: [
@@ -48,6 +50,22 @@ export class NcaToolkit implements INodeType {
 					{
 						name: 'Audio Processing',
 						value: 'audio',
+					},
+					{
+						name: 'Code',
+						value: 'code',
+					},
+					{
+						name: 'FFmpeg',
+						value: 'ffmpeg',
+					},
+					{
+						name: 'Google Cloud Storage',
+						value: 'gcp',
+					},
+					{
+						name: 'Image',
+						value: 'image',
 					},
 					{
 						name: 'Media Operation',
@@ -73,6 +91,10 @@ export class NcaToolkit implements INodeType {
 			...audioDescription,
 			...s3Description,
 			...statusDescription,
+			...codeDescription,
+			...ffmpegDescription,
+			...gcpDescription,
+			...imageDescription,
 			webhookUrlField,
 			customJobIdField,
 		],

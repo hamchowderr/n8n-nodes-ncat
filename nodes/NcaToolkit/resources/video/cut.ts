@@ -51,7 +51,9 @@ export const cutDescription: INodeProperties[] = [
 				type: 'body',
 				preSend: [
 					async function (this, requestOptions) {
-						const cutData = this.getNodeParameter('cuts') as { cutSegments?: Array<{ start: string; end: string }> };
+						const cutData = this.getNodeParameter('cuts') as {
+							cutSegments?: Array<{ start: string; end: string }>;
+						};
 						if (cutData.cutSegments && cutData.cutSegments.length > 0) {
 							bodyOf(requestOptions).cuts = cutData.cutSegments;
 						}
@@ -120,7 +122,10 @@ export const cutDescription: INodeProperties[] = [
 				type: 'body',
 				preSend: [
 					async function (this, requestOptions) {
-						const options = this.getNodeParameter('encodingOptions') as Record<string, string | number>;
+						const options = this.getNodeParameter('encodingOptions') as Record<
+							string,
+							string | number
+						>;
 						Object.assign(bodyOf(requestOptions), options);
 						return requestOptions;
 					},

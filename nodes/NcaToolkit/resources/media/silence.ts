@@ -74,7 +74,10 @@ export const silenceDescription: INodeProperties[] = [
 				type: 'body',
 				preSend: [
 					async function (this, requestOptions) {
-						const options = this.getNodeParameter('detectionOptions') as Record<string, string | boolean>;
+						const options = this.getNodeParameter('detectionOptions') as Record<
+							string,
+							string | boolean
+						>;
 						Object.assign(bodyOf(requestOptions), options);
 						return requestOptions;
 					},

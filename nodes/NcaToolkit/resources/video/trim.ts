@@ -102,7 +102,10 @@ export const trimDescription: INodeProperties[] = [
 				type: 'body',
 				preSend: [
 					async function (this, requestOptions) {
-						const options = this.getNodeParameter('encodingOptions') as Record<string, string | number>;
+						const options = this.getNodeParameter('encodingOptions') as Record<
+							string,
+							string | number
+						>;
 						Object.assign(bodyOf(requestOptions), options);
 						return requestOptions;
 					},

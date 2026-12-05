@@ -5,6 +5,8 @@ import { convertDescription } from './convert';
 import { convertMp3Description } from './convertMp3';
 import { metadataDescription } from './metadata';
 import { silenceDescription } from './silence';
+import { downloadDescription } from './download';
+import { generateAssDescription } from './generateAss';
 
 const showOnlyForMedia = {
 	resource: ['media'],
@@ -57,6 +59,19 @@ export const mediaDescription: INodeProperties[] = [
 				},
 			},
 			{
+				name: 'Download',
+				value: 'download',
+				action: 'Download media from a link',
+				description:
+					'Download a video or audio from YouTube, TikTok, Instagram or any page yt-dlp supports',
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/v1/BETA/media/download',
+					},
+				},
+			},
+			{
 				name: 'Extract Metadata',
 				value: 'metadata',
 				action: 'Extract media metadata',
@@ -65,6 +80,18 @@ export const mediaDescription: INodeProperties[] = [
 					request: {
 						method: 'POST',
 						url: '/v1/media/metadata',
+					},
+				},
+			},
+			{
+				name: 'Generate ASS Subtitles',
+				value: 'generateAss',
+				action: 'Generate ASS subtitles',
+				description: 'Make a styled ASS subtitle file from the speech in a video or audio file',
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/v1/media/generate/ass',
 					},
 				},
 			},
@@ -100,4 +127,6 @@ export const mediaDescription: INodeProperties[] = [
 	...convertMp3Description,
 	...metadataDescription,
 	...silenceDescription,
+	...downloadDescription,
+	...generateAssDescription,
 ];
