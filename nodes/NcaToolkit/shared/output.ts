@@ -33,8 +33,7 @@ const simplify: INodeProperties = {
 	name: 'simplify',
 	type: 'boolean',
 	default: true,
-	description:
-		"Whether to return only the toolkit's result instead of the full response with job details",
+	description: 'Whether to return a simplified version of the response instead of the raw data',
 	routing: { output: { postReceive: [simplifyOutput] } },
 };
 
