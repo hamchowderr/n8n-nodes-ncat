@@ -109,8 +109,8 @@ Source "fork" means the endpoint exists only in the fork. Coverage names the nod
 | POST | `/v1/video/concatenate` | upstream | `routes/v1/video/concatenate.py` | Video › Concatenate |
 | POST | `/v1/video/cut` | upstream | `routes/v1/video/cut.py` | Video › Cut |
 | POST | `/v1/video/cutout` | fork | `routes/v1/video/cutout.py` | Video › Cut Out Speaker |
-| POST | `/v1/video/motion` | fork | `routes/v1/video/motion.py` | ⬜ ncat-yn4 |
-| GET | `/v1/video/motion/catalog` | fork | `routes/v1/video/motion.py` | ⬜ ncat-yn4 |
+| POST | `/v1/video/motion` | fork | `routes/v1/video/motion.py` | Video › Add Motion Graphics |
+| GET | `/v1/video/motion/catalog` | fork | `routes/v1/video/motion.py` | Video › Get Motion Catalog |
 | POST | `/v1/video/reframe` | fork | `routes/v1/video/reframe.py` | Video › Reframe Video |
 | POST | `/v1/video/split` | upstream | `routes/v1/video/split.py` | Video › Split |
 | POST | `/v1/video/sync/check` | fork | `routes/v1/video/sync_check.py` | Video › Check Lip Sync |
