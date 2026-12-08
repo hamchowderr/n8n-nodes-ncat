@@ -1,5 +1,6 @@
 import type { INodeProperties } from 'n8n-workflow';
 import { commaList, parseJson, sendCollection } from '../../shared/send';
+import { current, legacy } from '../../shared/versions';
 
 const show = { resource: ['image'], operation: ['thumbnail'] };
 
@@ -52,6 +53,22 @@ const color = (displayName: string, name: string): INodeProperties => ({
 	type: 'color',
 	default: '',
 });
+
+const wordsField: INodeProperties = {
+	displayName: 'Words',
+	name: 'words',
+	type: 'string',
+	displayOptions: { show },
+	default: '',
+	placeholder: 'e.g. 5 *easy* wins',
+	description:
+		'Up to 12 words. Wrap words in *stars* to draw them in the main color. Every layout but Clean Cover needs words.',
+	routing: { send: { type: 'body', property: 'words', value: '={{ $value || undefined }}' } },
+};
+
+const layoutsNeedingWords = layouts
+	.map((layout) => layout.value)
+	.filter((value) => value !== 'clean_cover');
 
 export const thumbnailDescription: INodeProperties[] = [
 	{
@@ -117,17 +134,20 @@ export const thumbnailDescription: INodeProperties[] = [
 		description: 'One picture is made for each platform, at its size and kept clear of its buttons',
 		routing: { send: { type: 'body', property: 'platforms' } },
 	},
-	{
-		displayName: 'Words',
-		name: 'words',
-		type: 'string',
-		displayOptions: { show },
-		default: '',
-		placeholder: 'e.g. 5 *easy* wins',
+	legacy(wordsField),
+	// Version 1.2: every layout but Clean Cover needs words, so the field is required there.
+	current({
+		...wordsField,
+		required: true,
+		displayOptions: { show: { ...show, thumbnailLayout: layoutsNeedingWords } },
+		description: 'Up to 12 words. Wrap words in *stars* to draw them in the main color.',
+	}),
+	current({
+		...wordsField,
+		displayOptions: { show: { ...show, thumbnailLayout: ['clean_cover'] } },
 		description:
-			'Up to 12 words. Wrap words in *stars* to draw them in the main color. Every layout but Clean Cover needs words.',
-		routing: { send: { type: 'body', property: 'words', value: '={{ $value || undefined }}' } },
-	},
+			'Up to 12 words, drawn on the cover if given. Wrap words in *stars* to draw them in the main color.',
+	}),
 	{
 		displayName: 'Brand',
 		name: 'thumbnailBrand',

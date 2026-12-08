@@ -1,12 +1,13 @@
 import type { INodeProperties } from 'n8n-workflow';
 import { bodyOf } from '../../shared/body';
+import { moveIntoCollection } from '../../shared/versions';
 
 const showForTranscribe = {
 	operation: ['transcribe'],
 	resource: ['media'],
 };
 
-export const transcribeDescription: INodeProperties[] = [
+const fields: INodeProperties[] = [
 	{
 		displayName: 'Task',
 		name: 'task',
@@ -138,7 +139,14 @@ export const transcribeDescription: INodeProperties[] = [
 							include_segments?: boolean;
 							word_timestamps?: boolean;
 							max_words_per_line?: number;
+							language?: string;
+							responseType?: string;
 						};
+						// Version 1.2 keeps Language and Response Type here; earlier versions send them from the top-level fields.
+						if (outputOptions.language) bodyOf(requestOptions).language = outputOptions.language;
+						if (outputOptions.responseType) {
+							bodyOf(requestOptions).response_type = outputOptions.responseType;
+						}
 						if (outputOptions.include_srt !== undefined) {
 							bodyOf(requestOptions).include_srt = outputOptions.include_srt;
 						}
@@ -162,3 +170,13 @@ export const transcribeDescription: INodeProperties[] = [
 		},
 	},
 ];
+
+export const transcribeDescription: INodeProperties[] = moveIntoCollection(
+	fields,
+	['language', 'responseType'],
+	'outputOptions',
+	{
+		displayName: 'Options',
+		placeholder: 'Add Option',
+	},
+);

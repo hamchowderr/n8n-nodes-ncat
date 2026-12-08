@@ -161,7 +161,7 @@ The node can be used as a tool by n8n AI agents. **Simplify** (on by default) ke
 
 ## ✅ Compatibility
 
-- Node versions: **1.1** (new nodes) and **1** (workflows made with 0.1.x). Both have every operation. They differ only in the default of **Simplify**: on in 1.1, off in 1, so 0.1.x workflows keep the full envelope they always got.
+- Node versions: **1.2** (new nodes), **1.1** (nodes added with 0.2.x) and **1** (workflows made with 0.1.x). All have every operation. In 1.2 the optional fields sit in collections (**Job Options** for 'Webhook URL' and 'Custom Job ID', and an **Options** collection per operation), so an option you don't add is not sent and the toolkit's default applies. Create Thumbnail needs 'Words' for every layout but Clean Cover. 1 and 1.1 keep those fields at the top. **Simplify** is on in 1.1 and 1.2 and off in 1, so 0.1.x workflows keep the full envelope they always got.
 - Built against the fork's API at commit `355eb88` (toolkit build 219), and tested live against it.
 - Tested on n8n 2.50.6.
 

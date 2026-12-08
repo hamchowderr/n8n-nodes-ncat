@@ -7,6 +7,7 @@ import type {
 } from 'n8n-workflow';
 import { bodyOf } from '../../shared/body';
 import { sendList } from '../../shared/send';
+import { moveToOptions } from '../../shared/versions';
 
 const op = (operation: string) => ({ show: { resource: ['storage'], operation: [operation] } });
 
@@ -49,7 +50,7 @@ async function listItems(
 
 const showList = op('list');
 
-export const storageDescription: INodeProperties[] = [
+const fields: INodeProperties[] = [
 	{
 		displayName: 'Operation',
 		name: 'operation',
@@ -415,3 +416,13 @@ export const storageDescription: INodeProperties[] = [
 		},
 	},
 ];
+
+export const storageDescription: INodeProperties[] = moveToOptions(
+	fields,
+	['contentType'],
+	'uploadStartOptions',
+	op('uploadStart').show,
+	{
+		contentType: 'content_type',
+	},
+);
