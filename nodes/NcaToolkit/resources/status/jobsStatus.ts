@@ -1,11 +1,12 @@
 import type { INodeProperties } from 'n8n-workflow';
+import { moveToOptions } from '../../shared/versions';
 
 const showForJobsStatus = {
 	operation: ['jobsStatus'],
 	resource: ['status'],
 };
 
-export const jobsStatusDescription: INodeProperties[] = [
+const fields: INodeProperties[] = [
 	{
 		displayName: 'Since Seconds',
 		name: 'sinceSeconds',
@@ -28,3 +29,11 @@ export const jobsStatusDescription: INodeProperties[] = [
 		},
 	},
 ];
+
+export const jobsStatusDescription: INodeProperties[] = moveToOptions(
+	fields,
+	['sinceSeconds'],
+	'jobsStatusOptions',
+	showForJobsStatus,
+	{ sinceSeconds: 'since_seconds' },
+);

@@ -1,8 +1,9 @@
 import type { INodeProperties } from 'n8n-workflow';
+import { moveToOptions } from '../../shared/versions';
 
 const show = { resource: ['code'], operation: ['executePython'] };
 
-export const codeDescription: INodeProperties[] = [
+const fields: INodeProperties[] = [
 	{
 		displayName: 'Operation',
 		name: 'operation',
@@ -60,3 +61,11 @@ export const codeDescription: INodeProperties[] = [
 		},
 	},
 ];
+
+export const codeDescription: INodeProperties[] = moveToOptions(
+	fields,
+	['timeout'],
+	'pythonOptions',
+	show,
+	{ timeout: 'timeout' },
+);

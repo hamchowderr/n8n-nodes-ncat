@@ -11,6 +11,13 @@ import { imageDescription } from './resources/image';
 import { storageDescription } from './resources/storage';
 import { webhookUrlField, customJobIdField } from './shared/descriptions';
 import { simplifyFields } from './shared/output';
+import { sendCollection } from './shared/send';
+import { asOption, current, legacy } from './shared/versions';
+
+const noJobFields = {
+	resource: ['storage'],
+	operation: ['health', 'carouselCatalog', 'motionCatalog'],
+};
 
 export class NcaToolkit implements INodeType {
 	description: INodeTypeDescription = {
@@ -21,8 +28,8 @@ export class NcaToolkit implements INodeType {
 			dark: 'file:../../icons/nca-toolkit.dark.svg',
 		},
 		group: ['transform'],
-		version: [1, 1.1],
-		defaultVersion: 1.1,
+		version: [1, 1.1, 1.2],
+		defaultVersion: 1.2,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description:
 			'Edit, caption, transcribe and convert video, audio and images, and manage files, with the No-Code Architects Toolkit',
@@ -105,24 +112,25 @@ export class NcaToolkit implements INodeType {
 			...imageDescription,
 			...storageDescription,
 			// Storage requests and Get Health answer at once and accept neither field.
-			{
-				...webhookUrlField,
-				displayOptions: {
-					hide: {
-						resource: ['storage'],
-						operation: ['health', 'carouselCatalog', 'motionCatalog'],
+			legacy({ ...webhookUrlField, displayOptions: { hide: noJobFields } }),
+			legacy({ ...customJobIdField, displayOptions: { hide: noJobFields } }),
+			current({
+				displayName: 'Job Options',
+				name: 'jobOptions',
+				type: 'collection',
+				placeholder: 'Add Option',
+				displayOptions: { hide: noJobFields },
+				default: {},
+				options: [asOption(customJobIdField), asOption(webhookUrlField)],
+				routing: {
+					send: {
+						type: 'body',
+						preSend: [
+							sendCollection('jobOptions', { webhookUrl: 'webhook_url', customJobId: 'id' }),
+						],
 					},
 				},
-			},
-			{
-				...customJobIdField,
-				displayOptions: {
-					hide: {
-						resource: ['storage'],
-						operation: ['health', 'carouselCatalog', 'motionCatalog'],
-					},
-				},
-			},
+			}),
 			...simplifyFields,
 		],
 	};

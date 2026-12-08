@@ -42,7 +42,7 @@ describe('Simplify', () => {
 			[[1], false],
 			[[{ _cnd: { gte: 1.1 } }], true],
 		]);
-		expect(description.version).toEqual([1, 1.1]);
-		expect(description.defaultVersion).toBe(1.1);
+		expect(description.version).toEqual([1, 1.1, 1.2]);
+		expect(description.defaultVersion).toBe(1.2);
 	});
 });

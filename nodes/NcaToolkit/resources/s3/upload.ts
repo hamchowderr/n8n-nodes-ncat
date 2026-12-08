@@ -1,12 +1,13 @@
 import type { IDataObject, INodeProperties } from 'n8n-workflow';
 import { bodyOf } from '../../shared/body';
+import { moveToOptions } from '../../shared/versions';
 
 const showForUpload = {
 	operation: ['upload'],
 	resource: ['s3'],
 };
 
-export const uploadDescription: INodeProperties[] = [
+const fields: INodeProperties[] = [
 	{
 		displayName: 'File URL',
 		name: 'fileUrl',
@@ -116,3 +117,14 @@ export const uploadDescription: INodeProperties[] = [
 		},
 	},
 ];
+
+export const uploadDescription: INodeProperties[] = moveToOptions(
+	fields,
+	['filename', 'public'],
+	's3UploadOptions',
+	showForUpload,
+	{
+		filename: 'filename',
+		public: 'public',
+	},
+);

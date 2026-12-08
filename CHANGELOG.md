@@ -2,6 +2,16 @@
 
 All notable changes to this package are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.2.2] - 2026-12-08
+
+Changes asked for by n8n's community node review. Workflows made with earlier versions keep working: their nodes stay on version 1 or 1.1, with the same parameters and requests.
+
+### Changed
+
+- Node version 1.2, the default for new nodes. Optional fields move from the top of the form into collections: **Job Options** ('Webhook URL', 'Custom Job ID') on every job, and **Options** on Transcribe ('Language', 'Response Type'), Convert to MP3 ('Bitrate', 'Sample Rate'), Caption Video ('Captions', 'Language'), Extract Thumbnail ('Second'), Replace Background ('Mask URL'), Reframe Video ('Follow'), S3 and Google Cloud Storage Upload ('Filename', 'Public'), Get All Jobs Status ('Since Seconds'), Execute Python ('Timeout') and Storage › Start Upload ('Content Type').
+- In version 1.2 an option is sent only when you add it, so the toolkit's own default applies otherwise (versions 1 and 1.1 always sent the field's default, such as bitrate 128k).
+- Create Thumbnail: 'Words' is required in version 1.2 for every layout but Clean Cover, where it stays optional.
+
 ## [0.2.1] - 2026-12-05
 
 ### Fixed

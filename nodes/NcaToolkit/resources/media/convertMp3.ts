@@ -1,11 +1,12 @@
 import type { INodeProperties } from 'n8n-workflow';
+import { moveToOptions, unlessZero } from '../../shared/versions';
 
 const showForConvertMp3 = {
 	operation: ['convertMp3'],
 	resource: ['media'],
 };
 
-export const convertMp3Description: INodeProperties[] = [
+const fields: INodeProperties[] = [
 	{
 		displayName: 'Bitrate',
 		name: 'bitrate',
@@ -42,3 +43,12 @@ export const convertMp3Description: INodeProperties[] = [
 		},
 	},
 ];
+
+export const convertMp3Description: INodeProperties[] = moveToOptions(
+	fields,
+	['bitrate', 'sampleRate'],
+	'convertMp3Options',
+	showForConvertMp3,
+	{ bitrate: 'bitrate', sampleRate: 'sample_rate' },
+	{ sampleRate: unlessZero },
+);

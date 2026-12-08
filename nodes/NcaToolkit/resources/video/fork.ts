@@ -1,10 +1,11 @@
 import type { IDataObject, INodeProperties } from 'n8n-workflow';
 import { commaList, parseJson, sendCollection, sendList } from '../../shared/send';
+import { moveIntoCollection, moveToOptions } from '../../shared/versions';
 
 const on = (operation: string) => ({ resource: ['video'], operation: [operation] });
 
 /** Video › Replace Background: what goes behind the speaker. */
-export const backgroundDescription: INodeProperties[] = [
+const backgroundFields: INodeProperties[] = [
 	{
 		displayName: 'Background',
 		name: 'backgroundType',
@@ -68,8 +69,18 @@ export const backgroundDescription: INodeProperties[] = [
 	},
 ];
 
+export const backgroundDescription: INodeProperties[] = moveToOptions(
+	backgroundFields,
+	['maskUrl'],
+	'backgroundOptions',
+	on('background'),
+	{
+		maskUrl: 'mask_url',
+	},
+);
+
 /** Video › Reframe Video: options. */
-export const reframeDescription: INodeProperties[] = [
+const reframeFields: INodeProperties[] = [
 	{
 		displayName: 'Aspect Ratio',
 		name: 'aspect',
@@ -154,6 +165,12 @@ export const reframeDescription: INodeProperties[] = [
 		},
 	},
 ];
+
+export const reframeDescription: INodeProperties[] = moveIntoCollection(
+	reframeFields,
+	['follow'],
+	'reframeOptions',
+);
 
 /** Video › Check Lip Sync: the source and the kept stretches. */
 export const syncCheckDescription: INodeProperties[] = [

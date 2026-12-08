@@ -1,11 +1,12 @@
 import type { INodeProperties } from 'n8n-workflow';
+import { moveToOptions, unlessZero } from '../../shared/versions';
 
 const showForThumbnail = {
 	operation: ['thumbnail'],
 	resource: ['video'],
 };
 
-export const thumbnailDescription: INodeProperties[] = [
+const fields: INodeProperties[] = [
 	{
 		displayName: 'Second',
 		name: 'second',
@@ -28,3 +29,12 @@ export const thumbnailDescription: INodeProperties[] = [
 		},
 	},
 ];
+
+export const thumbnailDescription: INodeProperties[] = moveToOptions(
+	fields,
+	['second'],
+	'videoThumbnailOptions',
+	showForThumbnail,
+	{ second: 'second' },
+	{ second: unlessZero },
+);

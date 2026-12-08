@@ -1,12 +1,13 @@
 import type { INodeProperties } from 'n8n-workflow';
 import { captionStyleProperties } from '../../shared/captionStyle';
+import { moveToOptions } from '../../shared/versions';
 
 const showForCaption = {
 	operation: ['caption'],
 	resource: ['video'],
 };
 
-export const captionDescription: INodeProperties[] = [
+const fields: INodeProperties[] = [
 	{
 		displayName: 'Captions',
 		name: 'captions',
@@ -43,5 +44,12 @@ export const captionDescription: INodeProperties[] = [
 			},
 		},
 	},
+];
+
+export const captionDescription: INodeProperties[] = [
+	...moveToOptions(fields, ['captions', 'language'], 'captionOptions', showForCaption, {
+		captions: 'captions',
+		language: 'language',
+	}),
 	...captionStyleProperties(showForCaption),
 ];

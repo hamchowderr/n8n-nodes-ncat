@@ -1,9 +1,10 @@
 import type { INodeProperties } from 'n8n-workflow';
 import { sendNameValues } from '../../shared/send';
+import { moveToOptions } from '../../shared/versions';
 
 const show = { resource: ['gcp'], operation: ['upload'] };
 
-export const gcpDescription: INodeProperties[] = [
+const fields: INodeProperties[] = [
 	{
 		displayName: 'Operation',
 		name: 'operation',
@@ -98,3 +99,14 @@ export const gcpDescription: INodeProperties[] = [
 		},
 	},
 ];
+
+export const gcpDescription: INodeProperties[] = moveToOptions(
+	fields,
+	['filename', 'public'],
+	'gcpUploadOptions',
+	show,
+	{
+		filename: 'filename',
+		public: 'public',
+	},
+);
